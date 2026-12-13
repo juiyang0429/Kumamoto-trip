@@ -2889,7 +2889,7 @@ function openForm(kind,row,dayIdx){
     FM.cur=jp?'JP':'NT';
     const amt=edit?(jp?num(r['日幣']):num(r['台幣'])):'';
     const payer=edit?(r['付款人']||'').trim():LS.get('kmj-payer');
-    const share=edit?MEMBERS.filter(m=>bool(r[m.名稱])).map(m=>m.名稱):MEMBERS.map(m=>m.名稱);
+    const share=edit?MEMBERS.filter(m=>bool(r[m.名稱])).map(m=>m.名稱):MEMBERS.filter(m=>m.預設分攤!==false).map(m=>m.名稱);   // 沒跟團的家人預設不勾
     const payers=withCur(payerOpts(),payer&&edit?[payer]:[]);
     const wn=MEMBERS.filter(m=>(m.權重||1)>1).map(m=>esc(m.名稱)+' 算 '+m.權重+' 人').join('、');
     h=`<h4>${ic(edit?'pen':'wallet')}${edit?'修改這筆花費':'記一筆花費'}</h4>
