@@ -944,6 +944,41 @@ html[data-fs] #fab{font-size:16px;padding:15px 21px 15px 17px}
 #dt .ci-gal .ph.add .ic{font-size:24px}
 #dt .ci-gal .ph.add.big{grid-column:1/-1;aspect-ratio:auto;flex-direction:row;padding:14px;font-size:14px;background:var(--sky-l);border-color:rgba(44,132,176,.35)}
 #dt .ci-sec .muted{margin-top:7px;font-size:12px}
+/* 免稅優惠券：橫滑小卡 → 點開全螢幕白底大圖給店員掃 */
+.cp-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.cp-row::-webkit-scrollbar{display:none}
+.cpc{flex:0 0 152px;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0;text-align:left;
+  font:inherit;color:inherit;cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
+.cpc .th{height:78px;background:#fff center top/cover no-repeat;border-bottom:1px solid var(--line)}
+.cpc .bd{padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px;flex:1}
+.cpc b{font-size:13.5px;font-weight:900;color:var(--navy);line-height:1.35}
+.cpc .ds{font-size:11.5px;color:var(--coral-d);font-weight:700;line-height:1.4}
+.cpc .km{font-size:10.5px;color:var(--ink3);line-height:1.4;display:flex;gap:3px;align-items:flex-start}
+.cpc .km .ic{width:12px;height:12px;flex:0 0 auto;margin-top:1px}
+.cpc .ex{font-size:10.5px;color:var(--ink3);margin-top:auto;padding-top:3px}
+.cpc.far{opacity:.55}
+.cpc.gone .ex{color:var(--coral)}
+#cp{position:fixed;inset:0;z-index:210;background:#fff;display:none;flex-direction:column}
+#cp.on{display:flex}
+#cp .cp-top{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid var(--line)}
+#cp .cp-x{width:38px;height:38px;border-radius:50%;border:0;background:var(--sky-l);color:var(--navy);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+#cp .cp-tt{flex:1;min-width:0;line-height:1.3}
+#cp .cp-tt b{display:block;font-size:15px;font-weight:900;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cp .cp-tt small{display:block;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cp .cp-n{font:500 12px var(--dis);color:var(--ink3);letter-spacing:.06em}
+#cp .cp-sc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 0 14px}
+#cp .cp-sc img{width:100%;max-width:560px;margin:0 auto;cursor:zoom-in}
+#cp .cp-sc{overflow-x:auto}
+#cp .cp-sc img.zm{width:200%;max-width:none;cursor:zoom-out}
+#cp .cp-note{max-width:560px;margin:10px auto 0;padding:10px 14px;font-size:12.5px;color:var(--ink2);line-height:1.6}
+#cp .cp-note p{margin:0 0 4px}
+#cp .cp-note .ic{width:14px;height:14px;vertical-align:-2px;margin-right:2px}
+#cp .cp-bot{display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
+#cp .cp-nav{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line2);background:#fff;color:var(--navy);border-radius:999px;
+  padding:7px 12px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
+#cp .cp-nav .ic{width:15px;height:15px}
+#cp .cp-nav:disabled{opacity:.35}
+#cp .cp-tip{flex:1;text-align:center;font-size:11.5px;color:var(--ink3)}
 /* 燈箱：可以左右滑、下面有動作按鈕 */
 #lb .lb-x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;width:40px;height:40px;border-radius:50%;border:0;
   background:rgba(255,253,248,.16);color:#fff;font-size:18px;display:grid;place-items:center;cursor:pointer}
@@ -1329,7 +1364,11 @@ html[data-fs] #dayfab button small{font-size:10px}
   </section>
 
   <section id="p-shop" class="hide">
-    <div class="sh"><div><span class="k">01</span><h3>購物清單</h3></div><div class="rl"></div><small id="s-stat"></small></div>
+    <div id="cp-wrap" class="hide">
+      <div class="sh"><div><span class="k">01</span><h3>免稅優惠券</h3></div><div class="rl"></div><small id="cp-stat"></small></div>
+      <div class="cp-row" id="cp-row"></div>
+    </div>
+    <div class="sh"><div><span class="k" id="s-k">01</span><h3>購物清單</h3></div><div class="rl"></div><small id="s-stat"></small></div>
     <div class="focus hide" id="sh-focus"></div>
     <div class="filters">
       <select id="s-store"></select><select id="s-who"></select>
@@ -1435,6 +1474,19 @@ html[data-fs] #dayfab button small{font-size:10px}
   <button class="lb-nav next" data-lb="1" aria-label="下一張"><svg class="ic"><use href="#i-arrow"/></svg></button>
   <button class="lb-x" aria-label="關閉"><svg class="ic"><use href="#i-x"/></svg></button>
   <div class="lb-bot"><div class="cap"></div><span class="n"></span><div class="lb-acts"></div></div>
+</div>
+<div id="cp" aria-hidden="true">
+  <div class="cp-top">
+    <button class="cp-x" aria-label="關閉"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="cp-tt"><b></b><small></small></div>
+    <span class="cp-n"></span>
+  </div>
+  <div class="cp-sc"><img alt=""><div class="cp-note"></div></div>
+  <div class="cp-bot">
+    <button class="cp-nav" data-cp="-1"><svg class="ic" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg>上一張</button>
+    <span class="cp-tip">點圖放大・螢幕調亮給店員掃</span>
+    <button class="cp-nav" data-cp="1">下一張<svg class="ic"><use href="#i-arrow"/></svg></button>
+  </div>
 </div>
 <div id="toast"></div>
 
@@ -1871,7 +1923,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127
   navigator.serviceWorker.addEventListener('message',e=>{
     if(!e.data||e.data.type!=='updated'||$('#upd')) return;      // 網站有新版本
     // 沒在填表、看大圖、傳收據、排行程 → 直接換成新版；正在忙就顯示按鈕，讓人自己按
-    const busy=$('#fm.on')||$('#lb.on')||(typeof RCB!=='undefined'&&RCB.busy)||SORTING||DRAG;
+    const busy=$('#fm.on')||$('#lb.on')||$('#cp.on')||(typeof RCB!=='undefined'&&RCB.busy)||SORTING||DRAG;
     let st={t:0,n:0}; try{ st=JSON.parse(sessionStorage.getItem('upd')||'{"t":0,"n":0}'); }catch(_){}
     if(Date.now()-st.t>60000) st={t:Date.now(),n:0};
     if(!busy&&st.n<2){                                          // 一分鐘內最多自動換兩次（網頁、設定檔可能分兩次更新）
@@ -2516,6 +2568,46 @@ setInterval(()=>{ if(!DB.all) return; renderHero();
   if(!$('#p-ship').classList.contains('hide')) renderShip(); },30000);
 
 /* ══════════════ 4. 購物 ══════════════ */
+/* ── 免稅優惠券（config.js 的「優惠券」；圖在 coupons/）── */
+const COUPONS=(CONF.優惠券||[]).filter(c=>c&&c.圖).map(c=>{
+  const far=/用不到/.test(c.熊本||''), d=c.期限?new Date(String(c.期限).replace(/\//g,'-')+'T23:59:59+09:00'):null;
+  return {...c,far,gone:!!(d&&d<new Date())};
+}).sort((a,b)=>(a.gone-b.gone)||(a.far-b.far));
+let CP_I=0;
+function renderCoupons(){
+  const w=$('#cp-wrap'); if(!w) return;
+  w.classList.toggle('hide',!COUPONS.length); $('#s-k').textContent=COUPONS.length?'02':'01';
+  if(!COUPONS.length) return;
+  const usable=COUPONS.filter(c=>!c.far&&!c.gone).length;
+  $('#cp-stat').textContent=`${COUPONS.length} 張・點開給店員掃`+(usable<COUPONS.length?`（熊本可用 ${usable}）`:'');
+  $('#cp-row').innerHTML=COUPONS.map((c,i)=>`<button type="button" class="cpc${c.far?' far':''}${c.gone?' gone':''}" data-cp="${i}">
+    <span class="th" style="background-image:url('${esc(c.圖)}')"></span>
+    <span class="bd"><b>${esc(c.店)}</b>${c.折扣?`<span class="ds">${esc(c.折扣)}</span>`:''}
+      ${c.熊本?`<span class="km">${ic('pin')}${esc(c.熊本)}</span>`:''}
+      <span class="ex">${c.gone?'已過期':c.期限?'到 '+esc(c.期限):'沒寫期限'}</span></span></button>`).join('');
+  $$('#cp-row .cpc').forEach(b=>b.onclick=()=>openCp(+b.dataset.cp));
+}
+function cpShow(){
+  const c=COUPONS[CP_I], el=$('#cp'); if(!c) return;
+  el.querySelector('.cp-tt b').textContent=c.店;
+  el.querySelector('.cp-tt small').textContent=[c.折扣,c.期限&&('到 '+c.期限)].filter(Boolean).join('・');
+  el.querySelector('.cp-n').textContent=`${CP_I+1} / ${COUPONS.length}`;
+  const img=el.querySelector('.cp-sc img'); img.classList.remove('zm'); img.src=c.圖; img.alt=c.店+' 優惠券';
+  el.querySelector('.cp-note').innerHTML=[c.熊本&&`<p>${ic('pin')} 熊本：${esc(c.熊本)}</p>`,c.注意&&`<p>${esc(c.注意)}</p>`].filter(Boolean).join('');
+  el.querySelector('.cp-sc').scrollTo({top:0,left:0,behavior:'instant'});
+  [...el.querySelectorAll('.cp-nav')].forEach(b=>b.disabled=(+b.dataset.cp<0?CP_I<=0:CP_I>=COUPONS.length-1));
+}
+function openCp(i){ CP_I=i; cpShow(); const el=$('#cp'); el.classList.add('on'); el.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+function closeCp(){ const el=$('#cp'); el.classList.remove('on'); el.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+$('#cp .cp-x').onclick=closeCp;
+$('#cp .cp-sc img').onclick=e=>{ const im=e.currentTarget, sc=im.parentNode, r=im.getBoundingClientRect(),   // 點哪裡就放大哪裡
+  fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height, on=im.classList.toggle('zm');
+  if(on){ sc.scrollTo({left:im.offsetWidth*fx-sc.clientWidth/2,top:im.offsetTop-sc.offsetTop+im.offsetHeight*fy-sc.clientHeight/2,behavior:'instant'}); } };
+$$('#cp .cp-nav').forEach(b=>b.onclick=()=>{ CP_I=Math.max(0,Math.min(COUPONS.length-1,CP_I+ +b.dataset.cp)); cpShow(); });
+window.addEventListener('keydown',e=>{ if(!$('#cp').classList.contains('on')) return;
+  if(e.key==='Escape') closeCp(); else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ CP_I=Math.max(0,Math.min(COUPONS.length-1,CP_I+(e.key==='ArrowRight'?1:-1))); cpShow(); } });
+renderCoupons();
+
 function loadShop(){
   DB.shop=(DB.all.購物||[]).filter(r=>r['商品']||r['店家']);
   const opt=(el,label,vals)=>$(el).innerHTML=`<option value="">${label}</option>`+

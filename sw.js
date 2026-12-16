@@ -5,19 +5,21 @@
    ・踩點照片／收據（網址有 ph=1）：小張的縮圖另外存（最多 80 張），不會擠掉商品圖；看大圖一律走網路
    ・試算表資料（script.google.com）：不經過這裡，網頁自己會存一份在手機 */
 const PFX = 'kumamoto-trip-';
-const V = PFX + 'v1';
+const V = PFX + 'v2';
 const IMG = PFX + 'img';
 const PH = PFX + 'ph';
 const MAXIMG = 160;
 const MAXPH = 80;
 const CORE = ['./', 'config.js', 'family.png', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+// 免稅優惠券：一裝好就先存進手機，店裡沒網路也打得開
+const COUPONS = ['bic', 'yamada', 'edion', 'sundrug', 'sugi', 'kokumin', 'alpen', 'daimaru', 'keio'].map(n => 'coupons/' + n + '.jpg');
 const CDN = [];
 const ROOT = new URL('./', self.registration.scope).href;
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(V);
-    await Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})));
+    await Promise.all(CORE.concat(COUPONS).map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})));
     await Promise.all(CDN.map(u => c.add(u).catch(() => {})));
     await self.skipWaiting();
   })());
