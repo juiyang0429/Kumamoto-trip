@@ -207,6 +207,42 @@ window.TRIP_CONFIG = {
     "BIZcomfort熊本城前 熊本市中央区花畑町10-26": [32.8016637, 130.7063436],
     "スターバックス 蔦屋書店 熊本三年坂": [32.8019348, 130.7097984],
     "熊本桜町バスターミナル": [32.8003709, 130.7037298]
+  },
+
+  /* ── 📷 每個地點的照片（行程表「地點」欄的文字 → [照片網址, 中文名稱]）──────
+     照片是 Google 地圖上那個地點的封面照，網站直接連過去顯示；之後照片失效就自動不顯示 */
+  照片: {
+    "阿蘇くまもと空港": ["https://lh3.googleusercontent.com/grass-cs/AL4_8Whc0J3wY7aK-ZVxrNNzyxbr54hUIlyEVFk5DrxdYW7rt3dYqVC09YdvqoaDh2H_oI2Phi65mhvucCnDz-6E-shksFSUtJw6olWUal3aL8HysuvIE5cQcSRl1LIKG-5_flY88HzBeF3BnE4", "熊本機場"],
+    "熊本駅": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WiYNOP8Hs5YamHWHbHjikLGNF7rlgUuEvS-80k_sx4qR50D_hJJWmHgiwukjnMjejOFHGaNAMekfcmusVjaRFFNGcQS8Kd6-5X20I5PK5Q3ED1NVz1xm6amlqQkHDUTmfoUyoe6kA", "JR 熊本車站"],
+    "THE BLOSSOM KUMAMOTO": ["https://lh3.googleusercontent.com/gps-proxy/AKm6D5aZlxRpcG5fe-rlJcXA-ELC73wiD10sc5ra0cvL2lVSP9NPib3xmcHqUxQ31nhD1a7uypYGW0BZTeniU_zpMVaFcTl_nVdngoHO9wKIcde9Gq-bN01ao9TTJaymYWIpnXgkkJBM6vfFChVKbdGL_pQ22_tABFJmSSt6T4ir3J_pIw_w1wP_T3M", "THE BLOSSOM KUMAMOTO（住的飯店）"],
+    "アミュプラザくまもと": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WiAqaEJ7hKuZp1HRoPBalWAqUtXe37JkN1Pcd-oxXdLIPVvvY3ZNf9Qgk7lVZtb8nPqx1zENMfz-KbpP51FyJPKICs4tHA61xxhIZz6p99WWXYWD4Y5Z9r8GbHmPQ-cLpE6jriPaRkU7cw", "AMU PLAZA 熊本（車站百貨商場）"],
+    "〒860-0047 熊本県熊本市西区春日３丁目１５−26": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WiAqaEJ7hKuZp1HRoPBalWAqUtXe37JkN1Pcd-oxXdLIPVvvY3ZNf9Qgk7lVZtb8nPqx1zENMfz-KbpP51FyJPKICs4tHA61xxhIZz6p99WWXYWD4Y5Z9r8GbHmPQ-cLpE6jriPaRkU7cw", "AMU PLAZA 熊本（車站百貨商場）"],
+    "ビックカメラ アミュプラザくまもと店": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WhE6RvmuNLt-jsDoBuXb8G-oR3ptXLIUYgySSwq5cqrXzzSljNMFgHNXttsB5cpbffqJMH0QcBT9rO9CzB9wFa8qaRVoj07X5MMn6dpUATDCZvo6yxVcdZC1Scn2WILlhY-q6tG0Om95-mO", "Bic Camera（家電・藥妝）"],
+    "下通アーケード 熊本": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgeHXahq0AF16ar3apgWfPnAghEarZzvxYUfU69_PeqgT_tMrjovZHZYRqUhyGgC3eBWhNCfa9ivdk_brJxm_8ZkPTerS2SfT8O5X6fqoYXKWB5ZTb2b0bKpgKElkSI964lxK8", "下通商店街（有屋頂的購物街）"],
+    "下通 熊本市": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgeHXahq0AF16ar3apgWfPnAghEarZzvxYUfU69_PeqgT_tMrjovZHZYRqUhyGgC3eBWhNCfa9ivdk_brJxm_8ZkPTerS2SfT8O5X6fqoYXKWB5ZTb2b0bKpgKElkSI964lxK8", "下通商店街（有屋頂的購物街）"],
+    "1 Chome-11-27 Kokubu, Chuo Ward, 熊本市中央区 Kumamoto 862-0949日本": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgBDS0tf3XxG37LzFpB1s9hIyGoBnqspHnXATx6Sax7MMljI9WhwU5wUQNgOZA_jqKKbS4sPFu1bmRa8urRp_ylLJPIAp4cELoeYra5Pvc8wtLt9QeHxYROXydhylmMxqzn2VH4brpvrvM", "味の明太子 きくや（明太子麵包店）"],
+    "井手製菓 熊本市中央区国府2-17-20": ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wg8uaMNNw29Q85H8QmfM7xCqC-tmJzSyKqDNqTgqX8wObheBvUJF9u7zmi_zECu5pnBnK0O5FULOnbnTqM9q2JoOVvLakvhtiH-3ydtBXrKJJkTOzc5IPgjrNFaaSUt10WfxVTG9tTFtfnE", "井手製菓（和菓子店：栗子紅豆銅鑼燒）"],
+    "〒862-0956 熊本県熊本市中央区水前寺公園８−1": ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wj6I0OiwTv8uAMiUNRAlggJHIkrP9fK8OevU7nD7wu4VOLpwiUQ3m9_1B9RKbdTFzw-DS1VeiUZI-O0FYOQxKQdsXrnidIetHLWtv2W_zepi19LcykB5jEV3V4N9ekeQPXYwgc", "水前寺成趣園（日式庭園）"],
+    "〒860-0002 熊本県熊本市中央区本丸１−1": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgWnSg7bJaX4REVzwhekSG2JMwCbxre_eSRcGfWNyk_BZAWO2htUibbFbOd5GwY3M7xd52Ba7j2Pe2aQhsAaowGr4bzGb4Dglz0E8cVyWNzjqhwNM4dy7P8fqvWDhm7w62Hz6H-fFxN270", "熊本城"],
+    "〒860-0008 熊本県熊本市中央区二の丸１−1-2": ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wi5iaSabcw3sdCxOX-BFZnuWSrQTIYpOEexdq3QxC1zE2Ju44JKSHmPdM8tvZJXy425qvfINcLVgVscA3y7MGKYXEgvNPrVLIh8DVeJ8OQg445xbC1AZtrFyK8nBSZfByeVR-pjAw", "櫻之馬場 城彩苑（城下町小吃街）"],
+    "上通商店街 熊本": ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wgdgc2GYR78aCR0YB0mCm722d7pOI5mXU7ihvZeVLnqubCGW-XbMpXjJG5OSr9QMANYyBeaja-3CyLk9YfVuJlQlmFfpRYnIdq5hoA5F-HMMaGVXJIfCZRP5jG9Ucb5sMQb6HCe_pzNANqq", "上通商店街（購物街）"],
+    "日本〒860-0803 Kumamoto, Chuo Ward, Shinshigai, 3−11 ロゼ花畑館 5階": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WhCBxurO8L68A8uym4Q8WG64j5rMp0MAhqe6YhdIW6GCiUQSu1NIqCfv8TFhFiaEsdVBAwZ1vws1iCiA3RsukqrvnOMSRjalL-NKjvx30w-XYSs-KN6rZm51BnTAi7bNkxMqpY", "凛音（餐廳，12/21 晚上 7 點）"],
+    "〒860-0047 熊本県熊本市西区春日２丁目３−23": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WiU_bvxw6a99blgtN72sX9IwZlt6G5J3YzHzVto9EyUz2IJsaRxHUkl4B9DVedvHtnam-GT3mIfrBFWVzK2VEdzwbFtXoCirb9TPOYXNHQtnG__4mb5u7yDeat15VgtiMJP4LU", "Tarachine Breakfast（早餐店）"],
+    "〒860-0047 熊本県熊本市西区春日１丁目８−16": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WjGHYT_52Iy7P_OUBvAThOlx2h6c7Opff1VdowKlGDYLN-n99VBOJX7qRx1g4-L_q8cK8WAzcPKJfW3Vkh2SHPxTqR0CO5M-mw89dLzIwv9OHYZK_ef6yteeejdESzuGmuHg_-xhzgENLBN", "北岡神社（夫妻樹）"],
+    "〒860-0027 熊本県熊本市中央区西唐人町20": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WhOyhqR16NjpTn6ps4DoaakdpL3D60ucN-DTQyMjmgAbwLqoSE2PLwVO706hrMuNG1O35xeclv2iJpLkmUVObhftKt7r2gpkMG71opjkcTahHxCu_bmDnXskgb45OnFmbQlR8I0", "咖啡迴廊（百年町屋老咖啡館）"],
+    "Licht 熊本 カフェ": ["https://lh3.googleusercontent.com/grass-cs/AL4_8Whe0z7hdGBy6_hj38zUXIaEkSGMeMVbM_wiw6saVh2iZc8JMSuLoC0VpOjWATSqL0eDcJS8IvQQtZH6t3cl-FedTHRLixlKc2rVGA-DFUw-_UucU-gIVm3lTJQAyA9EcycWfNt7Mpgp1mnz", "Licht（咖啡・蛋糕）"],
+    "〒860-0806 熊本県熊本市中央区花畑町７−7": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgjJk6svzJIDGkC85C2ajJEkvER1_8Si40t9SqBlH9v0W3iHK7jWfSM-4Gil5xqPpA7LNPaOo9Qsa6_OMTyEe06cKT1nqgJ7m-hEjC28psOhSbn983H8-pVzrjmiyFIzVvKl4M", "花畑廣場（聖誕市集）"],
+    "〒860-0805 熊本県熊本市中央区桜町３−10": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WhQWSPV79vo_UtRfKXeKfgiDWe3HsXYwV4bco8dt0tG_G70eHPap4FjrcqGjQUWqtGdQoXZUigxzAKGzxJjpGylSdv2WlxAEoJ2zluOvPoDt3F1kukOyX3qQU5sBmIr5rJ48mCxpRJBXBo", "SAKURA MACHI 櫻町熊本（商場）"],
+    "焼肉の本丸 熊本": ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wh4m7DFFfHxZ4m36yW7anJNlFvPSFHxXEZNmwP_YQ4luu-KSh4qqTWaaANelAa4GzgFFkFA0P6cmeiRbr0f7UP-nqAJtkhWiPMyooLjxsCmqm6Rdda2DEn8BrJFaKSfqAWI2R8", "焼肉の本丸（燒肉店）"],
+    "1751 Oyatsu, Mashiki, Kamimashiki District, Kumamoto 861-2204日本": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WiQ3wLtxm6vfZE2HV7WRKRQ05MW_y9j4uHu7oI5Ttp52mGUQ_h4rcTYvL4uK29Z8ZEVKLsf74vyHJp8omiMXSB7DLS0cbXMl_NkjwXkzvl0DeVhRo4InWycbjSjN4GA2uvuB5lkRuD_jKrb", "TOYOTA 租車 熊本機場店"],
+    "大観峰 阿蘇市": ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wh4Fj-GBIKBmj3s0ZFfSbpBMtii1FdHVe1RUhpdaTWiMga3RJR2TdT2VPjX9AkBp_fjapbiXzfwYaSXgm6wb_OhcVzK35mYssMrH_kEVfuFeezyfvsiuYWY0CJk4HSdmxNcRihOdthOwWeV", "大觀峰（阿蘇展望台）"],
+    "〒869-1505 熊本県阿蘇郡阿蘇市草千里ヶ浜": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WitQLmrTQXbZNMwpYwowJ-nsvopUC4-riE31VRavL9uccnq-pBWfHoXT1F8NtHmvnwqyoOxqMUmeAsE8JVZgFCEuKu1z5MnzlGr02r9Q_w7KelitRv2nJmTwtsPXuq-RSSD-ASRfA", "草千里（火山草原）"],
+    "Flower Goodies 南阿蘇村中松3883-1": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgQEXe_ikI8HXuuIoUcRuGYsGkQu7N0w5vuB836Lcn7TKyLtLInxcEQC2MkpntVE-yl7lTgOyuYcBwhmIm5OR8DoSzWOW8dSgA0k2hD0G2hlqrwrsweLUZxyouZj1uolUGwAX7EyNfUe6w", "Flower Goodies（美式二手店）"],
+    "日本〒869-1412 Kumamoto, Aso District, Minamiaso, Hisaishi, 2784 道の駅 あそ望の郷くぎの内": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WhfSk0-uy7hci6bYBfeFGgvfu6pHPc5snDrdG1rDAurLT_Sw7eVj1cJxY0Uy4M9HwCoBhv5dMT9KUntKGOU397MqSss-OvPtq0xqFAqY-1qdZnx0Qanbv7xjHI0lVa1nZbhOviwww", "道の駅 くぎの（公路休息站，Montbell 在裡面）"],
+    "Calpe Diem Flower Shop 大津町室963": ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wg-RnSJvm17UfYO_gDI0HrAIaorlJYKqNL2qMhJoL4-eP85UhmwFGaZY53TElfjlsmLMWBZ-G6fZS6BjOCabakLF7B1agmKp_YkI1aIUIuGNrjRv4CVR0MM4kMqZH6IWEJ41Ugt7bUdIf4", "Calpe Diem（花店）"],
+    "Inaho 寿司 熊本": ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wg8KVMgvnF2-CJoCY2TnRn-GV80PVm5lK8EmvW5BTSj_-6IjhGCF0AcA56Kol70oqWBN7JaB3bOusrfCePTDxRkvyOFcemMBoUfKXZZbReBwBdYs1maWs4pn0g4VLRbw2vGpjOz", "Inaho（壽司店）"],
+    "BIZcomfort熊本城前 熊本市中央区花畑町10-26": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WjNV0QgdcG_fxp7Eg0N3bYgZihejh119nYR--DoCrcYUI54B3h6WAwzurVNo4nzVQAiDaBpxFyCS2tXALfSW2glnciXKyQlST1jP-yvGpTTcju8q2M33EO7Ew2P8iE_qjJ0NkNgmD4X0iRl", "BIZcomfort 熊本城前（一人工作室，開會用）"],
+    "スターバックス 蔦屋書店 熊本三年坂": ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wi3uROF2hY6ktrm0uo4KQW14lf8KmF3OglxoR1FgFvVd_vpPdiSPa58y_991ME9Q8UHftICPvY3Q7Dqlt-h7mp65LwYDUwtgZ3PRNClvZ2YJJYuJf2zA3hRIvlq-CGeNM2WLTq8YpN4cgY", "星巴克 蔦屋書店 熊本三年坂店"]
   }
 
 };
