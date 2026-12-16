@@ -957,6 +957,10 @@ html[data-fs] #fab{font-size:16px;padding:15px 21px 15px 17px}
 .cpc .km .ic{width:12px;height:12px;flex:0 0 auto;margin-top:1px}
 .cpc .ex{font-size:10.5px;color:var(--ink3);margin-top:auto;padding-top:3px}
 .cpc.far{opacity:.55}
+.cpc .cat{align-self:flex-start;font-size:10px;font-weight:700;color:var(--navy);background:var(--sky-l);border-radius:999px;padding:0 7px;line-height:1.6}
+.cpc .th.lk{background:var(--coral-l);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--coral-d)}
+.cpc .th.lk .ic{width:28px;height:28px}
+.cpc .th.lk small{font-size:11px;font-weight:700}
 .cpc.gone .ex{color:var(--coral)}
 #cp{position:fixed;inset:0;z-index:210;background:#fff;display:none;flex-direction:column}
 #cp.on{display:flex}
@@ -2569,10 +2573,11 @@ setInterval(()=>{ if(!DB.all) return; renderHero();
 
 /* ══════════════ 4. 購物 ══════════════ */
 /* ── 免稅優惠券（config.js 的「優惠券」；圖在 coupons/）── */
-const COUPONS=(CONF.優惠券||[]).filter(c=>c&&c.圖).map(c=>{
+const COUPONS=(CONF.優惠券||[]).filter(c=>c&&(c.圖||c.連結)).map(c=>{
   const far=/用不到/.test(c.熊本||''), d=c.期限?new Date(String(c.期限).replace(/\//g,'-')+'T23:59:59+09:00'):null;
   return {...c,far,gone:!!(d&&d<new Date())};
 }).sort((a,b)=>(a.gone-b.gone)||(a.far-b.far));
+const CPIMG=COUPONS.filter(c=>c.圖);                         // 有圖的才放進全螢幕（左右切換）；只有連結的直接開官方頁
 let CP_I=0;
 function renderCoupons(){
   const w=$('#cp-wrap'); if(!w) return;
@@ -2580,22 +2585,25 @@ function renderCoupons(){
   if(!COUPONS.length) return;
   const usable=COUPONS.filter(c=>!c.far&&!c.gone).length;
   $('#cp-stat').textContent=`${COUPONS.length} 張・點開給店員掃`+(usable<COUPONS.length?`（熊本可用 ${usable}）`:'');
-  $('#cp-row').innerHTML=COUPONS.map((c,i)=>`<button type="button" class="cpc${c.far?' far':''}${c.gone?' gone':''}" data-cp="${i}">
-    <span class="th" style="background-image:url('${esc(c.圖)}')"></span>
-    <span class="bd"><b>${esc(c.店)}</b>${c.折扣?`<span class="ds">${esc(c.折扣)}</span>`:''}
+  $('#cp-row').innerHTML=COUPONS.map((c,i)=>`<button type="button" class="cpc${c.far?' far':''}${c.gone?' gone':''}${c.圖?'':' lk'}" data-i="${i}">
+    ${c.圖?`<span class="th" style="background-image:url('${esc(c.圖)}')"></span>`
+          :`<span class="th lk">${ic('ticket')}<small>官方優惠券頁</small></span>`}
+    <span class="bd">${c.類?`<span class="cat">${esc(c.類)}</span>`:''}<b>${esc(c.店)}</b>${c.折扣?`<span class="ds">${esc(c.折扣)}</span>`:''}
       ${c.熊本?`<span class="km">${ic('pin')}${esc(c.熊本)}</span>`:''}
-      <span class="ex">${c.gone?'已過期':c.期限?'到 '+esc(c.期限):'沒寫期限'}</span></span></button>`).join('');
-  $$('#cp-row .cpc').forEach(b=>b.onclick=()=>openCp(+b.dataset.cp));
+      <span class="ex">${c.gone?'已過期':(c.期限?'到 '+esc(c.期限):'沒寫期限')+(c.圖?'':'・點了開網頁')}</span></span></button>`).join('');
+  $$('#cp-row .cpc').forEach(b=>b.onclick=()=>{ const c=COUPONS[+b.dataset.i];
+    if(c.圖) openCp(CPIMG.indexOf(c));
+    else window.open(c.連結,'_blank','noopener'); });
 }
 function cpShow(){
-  const c=COUPONS[CP_I], el=$('#cp'); if(!c) return;
+  const c=CPIMG[CP_I], el=$('#cp'); if(!c) return;
   el.querySelector('.cp-tt b').textContent=c.店;
   el.querySelector('.cp-tt small').textContent=[c.折扣,c.期限&&('到 '+c.期限)].filter(Boolean).join('・');
-  el.querySelector('.cp-n').textContent=`${CP_I+1} / ${COUPONS.length}`;
+  el.querySelector('.cp-n').textContent=`${CP_I+1} / ${CPIMG.length}`;
   const img=el.querySelector('.cp-sc img'); img.classList.remove('zm'); img.src=c.圖; img.alt=c.店+' 優惠券';
   el.querySelector('.cp-note').innerHTML=[c.熊本&&`<p>${ic('pin')} 熊本：${esc(c.熊本)}</p>`,c.注意&&`<p>${esc(c.注意)}</p>`].filter(Boolean).join('');
   el.querySelector('.cp-sc').scrollTo({top:0,left:0,behavior:'instant'});
-  [...el.querySelectorAll('.cp-nav')].forEach(b=>b.disabled=(+b.dataset.cp<0?CP_I<=0:CP_I>=COUPONS.length-1));
+  [...el.querySelectorAll('.cp-nav')].forEach(b=>b.disabled=(+b.dataset.cp<0?CP_I<=0:CP_I>=CPIMG.length-1));
 }
 function openCp(i){ CP_I=i; cpShow(); const el=$('#cp'); el.classList.add('on'); el.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
 function closeCp(){ const el=$('#cp'); el.classList.remove('on'); el.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
@@ -2603,9 +2611,9 @@ $('#cp .cp-x').onclick=closeCp;
 $('#cp .cp-sc img').onclick=e=>{ const im=e.currentTarget, sc=im.parentNode, r=im.getBoundingClientRect(),   // 點哪裡就放大哪裡
   fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height, on=im.classList.toggle('zm');
   if(on){ sc.scrollTo({left:im.offsetWidth*fx-sc.clientWidth/2,top:im.offsetTop-sc.offsetTop+im.offsetHeight*fy-sc.clientHeight/2,behavior:'instant'}); } };
-$$('#cp .cp-nav').forEach(b=>b.onclick=()=>{ CP_I=Math.max(0,Math.min(COUPONS.length-1,CP_I+ +b.dataset.cp)); cpShow(); });
+$$('#cp .cp-nav').forEach(b=>b.onclick=()=>{ CP_I=Math.max(0,Math.min(CPIMG.length-1,CP_I+ +b.dataset.cp)); cpShow(); });
 window.addEventListener('keydown',e=>{ if(!$('#cp').classList.contains('on')) return;
-  if(e.key==='Escape') closeCp(); else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ CP_I=Math.max(0,Math.min(COUPONS.length-1,CP_I+(e.key==='ArrowRight'?1:-1))); cpShow(); } });
+  if(e.key==='Escape') closeCp(); else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ CP_I=Math.max(0,Math.min(CPIMG.length-1,CP_I+(e.key==='ArrowRight'?1:-1))); cpShow(); } });
 renderCoupons();
 
 function loadShop(){
