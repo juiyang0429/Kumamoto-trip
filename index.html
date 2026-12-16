@@ -944,6 +944,42 @@ html[data-fs] #fab{font-size:16px;padding:15px 21px 15px 17px}
 #dt .ci-gal .ph.add .ic{font-size:24px}
 #dt .ci-gal .ph.add.big{grid-column:1/-1;aspect-ratio:auto;flex-direction:row;padding:14px;font-size:14px;background:var(--sky-l);border-color:rgba(44,132,176,.35)}
 #dt .ci-sec .muted{margin-top:7px;font-size:12px}
+/* 行程地圖：每天的點照順序編號、虛線連起來；下面是清單，點了地圖移過去 */
+#mp{position:fixed;inset:0;z-index:206;background:var(--paper);display:none;flex-direction:column}
+#mp.on{display:flex}
+#mp .mp-top{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 6px}
+#mp .mp-x{width:38px;height:38px;border-radius:50%;border:0;background:var(--sky-l);color:var(--navy);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+#mp .mp-tt{flex:1;min-width:0;line-height:1.3}
+#mp .mp-tt b{display:block;font-size:15px;font-weight:900;color:var(--navy)}
+#mp .mp-tt small{display:block;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mp .mp-days{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+#mp .mp-days::-webkit-scrollbar{display:none}
+#mp .mp-days button{flex:0 0 auto;border:1.5px solid var(--line2);background:#fff;color:var(--navy);border-radius:999px;padding:5px 12px;
+  font-size:12.5px;font-weight:700;line-height:1.2;font-family:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+#mp .mp-days button i{width:9px;height:9px;border-radius:50%;display:inline-block}
+#mp .mp-days button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+#mp-map{flex:1;min-height:200px;position:relative;background:var(--sky-l)}
+#mp .mp-load{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:var(--ink3);font-size:13px}
+#mp .mp-sheet{flex:0 0 auto;max-height:40vh;display:flex;flex-direction:column;border-top:1px solid var(--line);background:var(--paper);
+  padding-bottom:env(safe-area-inset-bottom)}
+#mp .mp-acts{display:flex;gap:8px;align-items:center;padding:8px 12px 4px;flex-wrap:wrap}
+#mp .mp-acts a{display:inline-flex;gap:5px;align-items:center;font-size:12.5px;font-weight:700;text-decoration:none;
+  border:1.5px solid var(--line2);border-radius:999px;padding:5px 11px;color:var(--navy);background:#fff}
+#mp .mp-acts small{font-size:11px;color:var(--ink3)}
+#mp .mp-list{overflow-y:auto;padding:2px 8px 10px}
+#mp .mp-it{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:7px 6px;border-radius:10px;
+  font:inherit;color:inherit;cursor:pointer}
+#mp .mp-it:active,#mp .mp-it.on{background:var(--sky-l)}
+#mp .mp-it .n{flex:0 0 26px;height:26px;border-radius:50%;color:#fff;font:700 12.5px/26px var(--dis);text-align:center}
+#mp .mp-it .n.no{background:var(--line2)!important;color:var(--ink3)}
+#mp .mp-it .tx{flex:1;min-width:0;line-height:1.35}
+#mp .mp-it .tx b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mp .mp-it .tx small{display:block;font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mp .mp-it .tm{font:500 12px var(--dis);color:var(--ink2);flex:0 0 auto}
+.mp-pin{width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);
+  display:grid;place-items:center}
+.mp-pin b{transform:rotate(45deg);color:#fff;font:700 12px/1 "Oswald",sans-serif}
+.mp-pop b{font-size:13px} .mp-pop small{color:#667;display:block;margin-top:2px} .mp-pop a{display:inline-block;margin-top:5px;font-weight:700}
 /* 免稅優惠券：橫滑小卡 → 點開全螢幕白底大圖給店員掃 */
 .cp-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
 .cp-row::-webkit-scrollbar{display:none}
@@ -1479,6 +1515,18 @@ html[data-fs] #dayfab button small{font-size:10px}
   <button class="lb-x" aria-label="關閉"><svg class="ic"><use href="#i-x"/></svg></button>
   <div class="lb-bot"><div class="cap"></div><span class="n"></span><div class="lb-acts"></div></div>
 </div>
+<div id="mp" aria-hidden="true">
+  <div class="mp-top">
+    <button class="mp-x" aria-label="關閉"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="mp-tt"><b>行程地圖</b><small></small></div>
+  </div>
+  <div class="mp-days" id="mp-days"></div>
+  <div id="mp-map"><div class="mp-load"><div class="spin"></div>地圖載入中…</div></div>
+  <div class="mp-sheet">
+    <div class="mp-acts" id="mp-acts"></div>
+    <div class="mp-list" id="mp-list"></div>
+  </div>
+</div>
 <div id="cp" aria-hidden="true">
   <div class="cp-top">
     <button class="cp-x" aria-label="關閉"><svg class="ic"><use href="#i-x"/></svg></button>
@@ -1927,7 +1975,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127
   navigator.serviceWorker.addEventListener('message',e=>{
     if(!e.data||e.data.type!=='updated'||$('#upd')) return;      // 網站有新版本
     // 沒在填表、看大圖、傳收據、排行程 → 直接換成新版；正在忙就顯示按鈕，讓人自己按
-    const busy=$('#fm.on')||$('#lb.on')||$('#cp.on')||(typeof RCB!=='undefined'&&RCB.busy)||SORTING||DRAG;
+    const busy=$('#fm.on')||$('#lb.on')||$('#cp.on')||$('#mp.on')||(typeof RCB!=='undefined'&&RCB.busy)||SORTING||DRAG;
     let st={t:0,n:0}; try{ st=JSON.parse(sessionStorage.getItem('upd')||'{"t":0,"n":0}'); }catch(_){}
     if(Date.now()-st.t>60000) st={t:Date.now(),n:0};
     if(!busy&&st.n<2){                                          // 一分鐘內最多自動換兩次（網頁、設定檔可能分兩次更新）
@@ -2066,6 +2114,7 @@ function renderTL(){
         ${leg.交通?`<div class="ab">${ic(TRANS_IC(leg.交通))}${esc(leg.交通)}</div>`:''}
         <div class="dh-acts">
           <button class="btn sm" data-act="add">${ic('plus')}加行程</button>
+          ${rows.some(r=>(r['地點']||'').trim())&&!SORTING?`<button class="btn sm ghost" data-act="map">${ic('map')}地圖</button>`:''}
           ${rows.length>1?`<button class="btn sm ghost${SORTING?' on':''}" data-act="sort">${ic('grip')}${SORTING?'排好了':'拖拉排序'}</button>`:''}
         </div>
         ${CAN_PH()&&rows.length&&!SORTING?(c=>`<button class="ci-prog" data-act="album" aria-label="看今天的踩點照片">${ic('camera')}<span class="t">踩點 ${c.done} / ${c.total}</span>
@@ -2133,6 +2182,7 @@ $('#tl-box').addEventListener('click',e=>{
     if(act.dataset.act==='cis'&&!SORTING) return ciStopLB(curDay,+act.closest('.tl-item').dataset.row);          // 已踩點 → 看照片
     if(act.dataset.act==='album') return ciAlbum(curDay);
     if(act.dataset.act==='next') return goDay(curDay+1);
+    if(act.dataset.act==='map') return openMap(curDay);
   }
   if(SORTING||e.target.closest('a')||DRAG) return;
   const it=e.target.closest('.tl-card'); if(!it) return;
@@ -2572,6 +2622,125 @@ setInterval(()=>{ if(!DB.all) return; renderHero();
   if(!$('#p-ship').classList.contains('hide')) renderShip(); },30000);
 
 /* ══════════════ 4. 購物 ══════════════ */
+/* ── 行程地圖：Leaflet + OpenStreetMap；座標先看 config.js「座標」，沒有的再用 OpenStreetMap 查（存在手機裡） ── */
+const MP_COL=['#E35E45','#2C84B0','#3E9C7A','#C98A1B','#7A5FB0','#C9507C','#5C8A3A'];
+const MP={map:null,layer:null,day:0,pts:[],mk:[]};
+function lsGet(k,d){ try{ return JSON.parse(localStorage.getItem(k)||'null')??d; }catch(_){ return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(_){} }
+function geoOf(r){
+  const q=String(r['地點']||'').trim(), G=CONF.座標||{};
+  if(q&&G[q]) return G[q];
+  const u=String(r['連結']||'');
+  const m=u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+  if(m) return [+m[1],+m[2]];
+  const c=lsGet('kmj-geo',{})[q];
+  return c&&c.length===2?c:null;
+}
+const inArea=ll=>ll&&ll[0]>31&&ll[0]<34.5&&ll[1]>129.5&&ll[1]<132;      // 只畫熊本、阿蘇一帶（桃園機場不畫）
+function mpPts(i){
+  const d=(DB.all.行程||[])[i]; if(!d) return [];
+  let n=0;
+  return (d.rows||[]).filter(r=>r['行程']).map(r=>{
+    const sp=splitTag(r['行程']), ll=geoOf(r), ok=inArea(ll);
+    return {r,ll:ok?ll:null,far:!!ll&&!ok,n:ok?++n:0,name:sp.rest||r['行程'],tag:sp.tag,t:r['抵達時間']||'',q:String(r['地點']||'').trim(),day:i};
+  });
+}
+function loadLeaflet(){
+  if(window.L) return Promise.resolve();
+  if(MP.ld) return MP.ld;
+  MP.ld=new Promise((ok,bad)=>{
+    const c=document.createElement('link'); c.rel='stylesheet'; c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(c);
+    const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    s.onload=()=>ok(); s.onerror=()=>{ MP.ld=null; bad(new Error('地圖程式載入失敗')); }; document.head.appendChild(s);
+  });
+  return MP.ld;
+}
+function mpDirUrl(pts){                                                  // Google 地圖路線：最多 10 個點
+  const g=pts.filter(p=>p.ll).slice(0,10).map(p=>p.ll[0].toFixed(6)+','+p.ll[1].toFixed(6));
+  return g.length>1?'https://www.google.com/maps/dir/'+g.join('/'):'';
+}
+async function openMap(i){
+  MP.day=i; const el=$('#mp'); el.classList.add('on'); el.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+  const days=DB.all.行程||[];
+  $('#mp-days').innerHTML=days.map((d,k)=>`<button type="button" data-d="${k}"><i style="background:${MP_COL[k%MP_COL.length]}"></i>${esc(d.key)}</button>`).join('')
+    +`<button type="button" data-d="all">全部</button>`;
+  $$('#mp-days button').forEach(b=>b.onclick=()=>{ MP.day=b.dataset.d==='all'?'all':+b.dataset.d; mpRender(true); });
+  try{ await loadLeaflet(); }catch(e){ $('#mp-map').innerHTML=`<div class="mp-load">${ic('alert')}地圖載入失敗，請確認有網路<br>下面清單還是可以點去 Google 地圖</div>`; }
+  if(window.L&&!MP.map){
+    $('#mp-map').innerHTML='';
+    MP.map=L.map('mp-map',{zoomControl:true,attributionControl:true});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(MP.map);
+    MP.layer=L.layerGroup().addTo(MP.map);
+  }
+  mpRender();
+  setTimeout(()=>{ if(MP.map){ MP.map.invalidateSize(); mpFit(); } },60);
+  mpGeoMissing();
+}
+function closeMap(){ const el=$('#mp'); el.classList.remove('on'); el.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+function mpRender(fit=true){
+  const days=DB.all.行程||[], all=MP.day==='all';
+  $$('#mp-days button').forEach(b=>b.classList.toggle('on',b.dataset.d===String(MP.day)));
+  const groups=all?days.map((_,k)=>mpPts(k)):[mpPts(MP.day)];
+  MP.pts=groups.flat();
+  const d=all?null:days[MP.day], leg=all?{}:(LEGS[MP.day]||{});
+  $('.mp-tt b').textContent=all?'全部行程地圖':`${d.key} 行程地圖`;
+  $('.mp-tt small').textContent=all?`${days.length} 天・${MP.pts.filter(p=>p.ll).length} 個點`:(leg.港口||d.地點||'')+`・${MP.pts.filter(p=>p.ll).length} 個點`;
+  const miss=MP.pts.filter(p=>!p.ll&&!p.far&&p.q).length, dir=all?'':mpDirUrl(MP.pts);
+  $('#mp-acts').innerHTML=(dir?`<a href="${esc(dir)}" target="_blank" rel="noopener">${ic('ext')}用 Google 地圖看路線</a>`:'')
+    +(miss?`<small>${miss} 個地點找不到座標，只列在清單</small>`:'');
+  $('#mp-list').innerHTML=MP.pts.map((p,k)=>{ const col=MP_COL[p.day%MP_COL.length];
+    return `<button type="button" class="mp-it" data-k="${k}"><span class="n${p.ll?'':' no'}" style="background:${col}">${p.ll?(all?'D'+(p.day+1):p.n):'·'}</span>
+      <span class="tx"><b>${p.tag?`<span style="color:var(--ink3);font-weight:500">${esc(p.tag)}</span> `:''}${esc(p.name)}</b><small>${esc(p.r['區域']||'')}${p.far?'（在熊本外，地圖不畫）':(!p.ll&&p.q?'（沒有座標，點了開 Google 地圖）':'')}</small></span>
+      <span class="tm">${esc(p.t)}</span></button>`; }).join('')||'<p class="muted" style="padding:12px">這天還沒有地點</p>';
+  $$('#mp-list .mp-it').forEach(b=>b.onclick=()=>{ const p=MP.pts[+b.dataset.k];
+    $$('#mp-list .mp-it').forEach(x=>x.classList.toggle('on',x===b));
+    if(p.ll&&MP.map){ MP.map.setView(p.ll,Math.max(MP.map.getZoom(),15)); const m=MP.mk[+b.dataset.k]; if(m) m.openPopup(); }
+    else { const u=mapLink(p.q,p.r['連結']); if(u) window.open(u,'_blank','noopener'); } });
+  if(!MP.map) return;
+  MP.layer.clearLayers(); MP.mk=[];
+  groups.forEach(g=>{
+    const gp=g.filter(p=>p.ll); if(!gp.length) return;
+    const col=MP_COL[gp[0].day%MP_COL.length];
+    if(gp.length>1) L.polyline(gp.map(p=>p.ll),{color:col,weight:3,opacity:.75,dashArray:'6 7'}).addTo(MP.layer);
+  });
+  MP.pts.forEach((p,k)=>{
+    if(!p.ll) return;
+    const col=MP_COL[p.day%MP_COL.length];
+    const icon=L.divIcon({className:'',html:`<div class="mp-pin" style="background:${col}"><b>${all?p.day+1:p.n}</b></div>`,iconSize:[28,28],iconAnchor:[14,28],popupAnchor:[0,-26]});
+    const u=mapLink(p.q,p.r['連結']);
+    const m=L.marker(p.ll,{icon}).addTo(MP.layer).bindPopup(`<div class="mp-pop"><b>${esc(p.t?p.t+' ':'')}${esc(p.name)}</b>
+      ${p.r['區域']?`<small>${esc(p.r['區域'])}</small>`:''}${u?`<a href="${esc(u)}" target="_blank" rel="noopener">開 Google 地圖 ›</a>`:''}</div>`);
+    MP.mk[k]=m;
+  });
+  if(fit) mpFit();
+}
+function mpFit(){
+  if(!MP.map) return;
+  const ll=MP.pts.filter(p=>p.ll).map(p=>p.ll);
+  if(!ll.length) MP.map.setView([32.8031,130.7079],13);
+  else if(ll.length===1) MP.map.setView(ll[0],15);
+  else MP.map.fitBounds(ll,{padding:[28,28],maxZoom:16});
+}
+async function mpGeoMissing(){                                           // config 裡沒有的地點：問 OpenStreetMap（一秒一個，查過的存起來）
+  if(MP.geoBusy) return; MP.geoBusy=true;
+  try{
+    const cache=lsGet('kmj-geo',{}), G=CONF.座標||{};
+    const qs=[...new Set((DB.all.行程||[]).flatMap(d=>(d.rows||[]).map(r=>String(r['地點']||'').trim())))]
+      .filter(q=>q&&!G[q]&&!(q in cache)&&!/^https?:/.test(q));
+    for(const q of qs.slice(0,15)){
+      try{
+        const res=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ja&countrycodes=jp&q='+encodeURIComponent(q));
+        const j=await res.json(); cache[q]=j&&j[0]?[+j[0].lat,+j[0].lon]:0;
+      }catch(_){ cache[q]=0; }
+      lsSet('kmj-geo',cache);
+      if(cache[q]&&$('#mp').classList.contains('on')) mpRender(false);     // 查到新座標才重畫，不動目前的視角
+      await new Promise(r=>setTimeout(r,1100));
+    }
+  }finally{ MP.geoBusy=false; }
+}
+$('#mp .mp-x').onclick=closeMap;
+window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#mp').classList.contains('on')) closeMap(); });
+
 /* ── 免稅優惠券（config.js 的「優惠券」；圖在 coupons/）── */
 const COUPONS=(CONF.優惠券||[]).filter(c=>c&&(c.圖||c.連結)).map(c=>{
   const far=/用不到/.test(c.熊本||''), d=c.期限?new Date(String(c.期限).replace(/\//g,'-')+'T23:59:59+09:00'):null;

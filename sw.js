@@ -5,9 +5,10 @@
    ・踩點照片／收據（網址有 ph=1）：小張的縮圖另外存（最多 80 張），不會擠掉商品圖；看大圖一律走網路
    ・試算表資料（script.google.com）：不經過這裡，網頁自己會存一份在手機 */
 const PFX = 'kumamoto-trip-';
-const V = PFX + 'v2';
+const V = PFX + 'v3';
 const IMG = PFX + 'img';
 const PH = PFX + 'ph';
+const TILE = PFX + 'tile';                                // 地圖圖磚：看過的存起來（最多 400 張），沒網路也看得到
 const MAXIMG = 160;
 const MAXPH = 80;
 const CORE = ['./', 'config.js', 'family.png', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
@@ -28,7 +29,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     let upgraded = false;
-    for (const k of await caches.keys()) if (k.startsWith(PFX) && k !== V && k !== IMG && k !== PH) { await caches.delete(k); upgraded = true; }
+    for (const k of await caches.keys()) if (k.startsWith(PFX) && k !== V && k !== IMG && k !== PH && k !== TILE) { await caches.delete(k); upgraded = true; }
     await self.clients.claim();
     if (upgraded) notify();                                // 舊版小幫手換掉了 → 請網頁提示「有新版本」
   })());
@@ -48,6 +49,8 @@ self.addEventListener('fetch', e => {
     e.respondWith(cacheFirst(req, V));
     return;
   }
+  if (url.hostname === 'nominatim.openstreetmap.org') return;                        // 查座標：一律走網路
+  if (url.hostname === 'tile.openstreetmap.org') { e.respondWith(imageSWR(e, req, TILE, 400)); return; }
   if (req.destination === 'image') {
     if (url.searchParams.get('ph') === '1') {                                        // 踩點照片／收據
       const w = +((url.searchParams.get('sz') || '').match(/\d+/) || [0])[0];
