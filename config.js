@@ -87,7 +87,7 @@ window.TRIP_CONFIG = {
   /* ── 📅 每天去哪、怎麼移動 ─────────────────────── */
   每日: [
     { key: 'D1', 日期: '2026/12/20', 地點: '熊本 購物', 交通: '機場巴士・市電',
-      備註: '機場巴士到熊本站寄放行李 → Bic Camera → シャワー通り・下通小店 → 上乃裏通り → 下通藥妝' },
+      備註: '熊本站寄放行李 → 市電到サクラマチ午餐 → シャワー通り・下通小店 → 上乃裏通り → 下通藥妝 → 回熊本站 Bic Camera → AMU → 晚餐' },
     { key: 'D2', 日期: '2026/12/21', 地點: '熊本城', 交通: '市電',
       備註: '明太子麵包、井手製菓 → 水前寺公園 → 熊本城、城彩苑 → 上通・並木坂 → Licht → アミュプラザ → 19:00 凛音' },
     { key: 'D3', 日期: '2026/12/22', 地點: '熊本 工作日', 交通: '市電・步行',
@@ -484,6 +484,7 @@ window.TRIP_CONFIG = {
     "臺灣桃園國際機場 第一航廈": [25.081705, 121.2391126],
     "阿蘇くまもと空港": [32.8349978, 130.8589779],
     "熊本駅": [32.7901933, 130.6899154],
+    "サクラマチクマモト": [32.8001831, 130.7038171],
     "THE BLOSSOM KUMAMOTO": [32.7888267, 130.6887611],
     "アミュプラザくまもと": [32.7890049, 130.6886689],
     "ビックカメラ アミュプラザくまもと店": [32.7909844, 130.6897699],
@@ -530,6 +531,7 @@ window.TRIP_CONFIG = {
   照片: {
     "阿蘇くまもと空港": ["https://lh3.googleusercontent.com/grass-cs/AL4_8Whc0J3wY7aK-ZVxrNNzyxbr54hUIlyEVFk5DrxdYW7rt3dYqVC09YdvqoaDh2H_oI2Phi65mhvucCnDz-6E-shksFSUtJw6olWUal3aL8HysuvIE5cQcSRl1LIKG-5_flY88HzBeF3BnE4", "熊本機場"],
     "熊本駅": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WiYNOP8Hs5YamHWHbHjikLGNF7rlgUuEvS-80k_sx4qR50D_hJJWmHgiwukjnMjejOFHGaNAMekfcmusVjaRFFNGcQS8Kd6-5X20I5PK5Q3ED1NVz1xm6amlqQkHDUTmfoUyoe6kA", "JR 熊本車站"],
+    "サクラマチクマモト": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WhQWSPV79vo_UtRfKXeKfgiDWe3HsXYwV4bco8dt0tG_G70eHPap4FjrcqGjQUWqtGdQoXZUigxzAKGzxJjpGylSdv2WlxAEoJ2zluOvPoDt3F1kukOyX3qQU5sBmIr5rJ48mCxpRJBXBo", "SAKURA MACHI 櫻町熊本（商場＋巴士總站）"],
     "THE BLOSSOM KUMAMOTO": ["https://lh3.googleusercontent.com/gps-proxy/AKm6D5aZlxRpcG5fe-rlJcXA-ELC73wiD10sc5ra0cvL2lVSP9NPib3xmcHqUxQ31nhD1a7uypYGW0BZTeniU_zpMVaFcTl_nVdngoHO9wKIcde9Gq-bN01ao9TTJaymYWIpnXgkkJBM6vfFChVKbdGL_pQ22_tABFJmSSt6T4ir3J_pIw_w1wP_T3M", "THE BLOSSOM KUMAMOTO（住的飯店）"],
     "アミュプラザくまもと": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WiAqaEJ7hKuZp1HRoPBalWAqUtXe37JkN1Pcd-oxXdLIPVvvY3ZNf9Qgk7lVZtb8nPqx1zENMfz-KbpP51FyJPKICs4tHA61xxhIZz6p99WWXYWD4Y5Z9r8GbHmPQ-cLpE6jriPaRkU7cw", "AMU PLAZA 熊本（車站百貨商場）"],
     "〒860-0047 熊本県熊本市西区春日３丁目１５−26": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WiAqaEJ7hKuZp1HRoPBalWAqUtXe37JkN1Pcd-oxXdLIPVvvY3ZNf9Qgk7lVZtb8nPqx1zENMfz-KbpP51FyJPKICs4tHA61xxhIZz6p99WWXYWD4Y5Z9r8GbHmPQ-cLpE6jriPaRkU7cw", "AMU PLAZA 熊本（車站百貨商場）"],
