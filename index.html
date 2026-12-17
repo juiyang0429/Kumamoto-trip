@@ -1094,6 +1094,14 @@ html[data-fs] #fab{font-size:16px;padding:15px 21px 15px 17px}
 #amu .am-s .nm b{font-size:14px;font-weight:700;color:var(--ink);line-height:1.4}
 #amu .am-s .nm small{margin-left:6px;font-size:11.5px;color:var(--ink3)}
 #amu .am-s .ct{font-size:12px;color:var(--ink2);text-align:right;max-width:9.5em;line-height:1.4}
+#amu .am-s.cpn{background:#FFF4EF;border-left:3px solid var(--coral);padding-left:8px}
+#amu .am-s .cpb{display:inline-flex;gap:3px;align-items:center;margin-left:6px;vertical-align:2px;border:0;border-radius:999px;background:var(--coral);color:#fff;
+  font:800 10.5px/1 inherit;font-family:inherit;padding:4px 8px 4px 6px;cursor:pointer;white-space:nowrap}
+#amu .am-s .cpb .ic{font-size:12px}
+#amu .am-cpl{margin:8px 0 2px;padding:9px 12px;border-radius:12px;border:1.5px dashed var(--coral);background:#FFF8F5;font-size:12.5px;color:var(--ink);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#amu .am-cpl>b{color:var(--coral-d);display:inline-flex;gap:4px;align-items:center}
+#amu .am-cpl button{border:1px solid var(--coral);background:#fff;color:var(--coral-d);border-radius:999px;padding:3px 10px;font:700 12px/1.4 inherit;font-family:inherit;cursor:pointer}
+#amu .am-rail button.cpf::after{content:"";position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--coral)}
 #amu .am-s .tip{grid-column:1/-1;margin:3px 0 0;font-size:12px;color:var(--coral-d);font-weight:700;display:flex;gap:4px;align-items:flex-start;line-height:1.45}
 #amu .am-s .tip .ic{flex:0 0 auto;font-size:13px;margin-top:2px}
 #amu .am-s.star .nm b::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-left:6px;vertical-align:3px}
@@ -2931,12 +2939,12 @@ const amNorm=s=>String(s||'').toLowerCase().replace(/[\uFF01-\uFF5E]/g,c=>String
 function amAll(){                                                       // 全部店攤平：{f:樓層, z:區, n,a,c,t}
   if(AM.flat) return AM.flat;
   AM.flat=[]; AMU.樓層.forEach((f,fi)=>(f.區||[]).forEach(z=>(z.店||[]).forEach(x=>{
-    const [n,a,c,t]=x; AM.flat.push({fi,f:f.樓,z:z.名||'',n,a:a||'',c:c||'',t:t||'',k:amNorm([n,a,c,t,z.名,f.長].join(' '))}); })));
+    const [n,a,c,t,q]=x; AM.flat.push({fi,f:f.樓,z:z.名||'',n,a:a||'',c:c||'',t:t||'',q:q||'',k:amNorm([n,a,c,t,z.名,f.長,q?'折價券 優惠券 coupon':''].join(' '))}); })));
   return AM.flat;
 }
 function amRow(x,res){
-  return `<div class="am-s${x.t?' star':''}" data-fi="${x.fi}" data-n="${esc(x.n)}">${res?`<span class="fb${AM_CN(x.f)?' cn':''}">${esc(x.f)}</span>`:''}
-    <div class="nm"><b>${esc(x.n)}</b>${x.a?`<small>${esc(x.a)}</small>`:''}</div><span class="ct">${esc(x.c)}</span>
+  return `<div class="am-s${x.t?' star':''}${x.q?' cpn':''}" data-fi="${x.fi}" data-n="${esc(x.n)}">${res?`<span class="fb${AM_CN(x.f)?' cn':''}">${esc(x.f)}</span>`:''}
+    <div class="nm"><b>${esc(x.n)}</b>${x.a?`<small>${esc(x.a)}</small>`:''}${x.q?`<button type="button" class="cpb" data-q="${esc(x.q)}" aria-label="打開${esc(x.n)}的折價券">${ic('ticket')}折價券</button>`:''}</div><span class="ct">${esc(x.c)}</span>
     ${x.t?`<p class="tip">${ic('star')}${esc(x.t)}</p>`:''}</div>`;
 }
 function isAmuRow(r){ return /アミュ|AMU|ビックカメラ|Bic\s*Camera|春日３丁目１５|よかモン/i.test(String((r&&r['行程'])||'')+' '+String((r&&r['地點'])||'')); }
@@ -2952,16 +2960,18 @@ function amBuild(){
   const src=$('#amu .am-src'); if(A.來源) src.href=A.來源; else src.remove();
   $('#am-chips').innerHTML=(A.重點||[]).map((h,i)=>`<button type="button" data-h="${i}">${ic(h.圖||'star')}${esc(h.名)}</button>`).join('');
   $('#am-rail').innerHTML=A.樓層.map((f,i)=>(i&&AM_CN(f.樓)&&!AM_CN(A.樓層[i-1].樓)?'<hr>':'')+
-    `<button type="button" data-fi="${i}" class="${AM_CN(f.樓)?'cn':''}" aria-label="${esc(f.長||f.樓)}">${esc(f.樓)}</button>`).join('');
+    `<button type="button" data-fi="${i}" class="${AM_CN(f.樓)?'cn':''}${(f.區||[]).some(z=>(z.店||[]).some(x=>x[4]))?' cpf':''}" aria-label="${esc(f.長||f.樓)}">${esc(f.樓)}</button>`).join('');
   amFloors();
   AM.built=true;
 }
 function amFloors(){
   const A=AMU, v=amVisits();
+  const cps=amAll().filter(x=>x.q);
   $('#am-body').innerHTML=(v.length?`<div class="am-us">${ic('flag')} 我們會來：${v.join('　')}</div>`:'')+
+    (cps.length?`<div class="am-cpl"><b>${ic('ticket')}有折價券</b>${cps.map(x=>{ const lb=x.a||x.n; return `<button type="button" data-go="${x.fi}" data-n="${esc(x.n)}">${esc(lb.startsWith(x.f)?lb:x.f+' '+lb)}</button>`; }).join('')}</div>`:'')+
     A.樓層.map((f,fi)=>`<section class="am-fl" data-fi="${fi}"><header><span class="no${AM_CN(f.樓)?' cn':''}">${esc(f.樓)}</span>
       <div><b>${esc(f.長?f.長+'・':'')}${esc(f.名||'')}</b>${f.註?`<small>${esc(f.註)}</small>`:''}</div></header>
-      ${(f.區||[]).map(z=>`<div class="am-z">${z.名?`<h5>${esc(z.名)}</h5>`:''}${(z.店||[]).map(([n,a,c,t])=>amRow({fi,f:f.樓,n,a:a||'',c:c||'',t:t||''})).join('')}</div>`).join('')}
+      ${(f.區||[]).map(z=>`<div class="am-z">${z.名?`<h5>${esc(z.名)}</h5>`:''}${(z.店||[]).map(([n,a,c,t,q])=>amRow({fi,f:f.樓,n,a:a||'',c:c||'',t:t||'',q:q||''})).join('')}</div>`).join('')}
     </section>`).join('')+
     `<div class="am-info"><h5>營業時間</h5><dl>${(A.時間||[]).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
       ${(A.服務||[]).length?`<h5>服務</h5>${A.服務.map(([i,t])=>`<p>${ic(i)}<span>${esc(t)}</span></p>`).join('')}`:''}
@@ -3027,11 +3037,17 @@ if(AMU){
     const h=AMU.重點[+b.dataset.h]; $('#am-q').value=''; $('#amu .am-qx').hidden=true;
     if(b.classList.contains('on')){ b.classList.remove('on'); return amFloors(); }
     if(h.樓){ const fi=AMU.樓層.findIndex(f=>f.樓===h.樓); amGo(fi); return; }
-    const all=amAll(), list=(h.店||[]).flatMap(n=>all.filter(x=>x.n===n));
+    const all=amAll(), list=h.券?all.filter(x=>x.q):(h.店||[]).flatMap(n=>all.filter(x=>x.n===n));
     amResults(h.名,list); b.classList.add('on'); };
   $('#am-rail').onclick=e=>{ const b=e.target.closest('[data-fi]'); if(b) amGo(+b.dataset.fi); };
   $('#am-body').addEventListener('scroll',()=>{ cancelAnimationFrame(AM.raf); AM.raf=requestAnimationFrame(amSpy); },{passive:true});
-  $('#am-body').addEventListener('click',e=>{ if(AM.mode!=='res') return; const r=e.target.closest('.am-s'); if(r) amGo(+r.dataset.fi,r.dataset.n); });
+  $('#am-body').addEventListener('click',e=>{                         // 折價券徽章 → 直接打開那張券（圖片券開全螢幕、連結券開官方頁）
+    const cb=e.target.closest('.cpb'); if(!cb) return; e.stopPropagation();
+    const c=COUPONS.find(x=>x.店===cb.dataset.q); if(!c) return toast('找不到這張折價券');
+    if(c.圖) openCp(CPIMG.indexOf(c)); else window.open(c.連結,'_blank','noopener'); },true);
+  $('#am-body').addEventListener('click',e=>{
+    const go=e.target.closest('[data-go]'); if(go) return amGo(+go.dataset.go,go.dataset.n);
+    if(AM.mode!=='res') return; const r=e.target.closest('.am-s'); if(r) amGo(+r.dataset.fi,r.dataset.n); });
   window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#amu').classList.contains('on')) closeAmu(); });
 }
 shopNums();
