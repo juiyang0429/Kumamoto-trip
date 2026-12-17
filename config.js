@@ -91,7 +91,7 @@ window.TRIP_CONFIG = {
     { key: 'D2', 日期: '2026/12/21', 地點: '熊本城', 交通: '市電',
       備註: '明太子麵包、井手製菓 → 水前寺公園 → 熊本城、城彩苑 → 上通・並木坂 → Licht → アミュプラザ → 19:00 凛音' },
     { key: 'D3', 日期: '2026/12/22', 地點: '熊本 工作日', 交通: '市電・步行',
-      備註: '咖啡迴廊 → 11:00 會議（Q-Works 熊本站）→ 午餐 AMU → 蔦屋 Starbucks 工作 → 17:00–20:00 會議（Q-Works；小茹逛サクラマチ、聖誕市集）→ 20:15 焼肉の本丸' },
+      備註: '咖啡迴廊 → 11:00 會議（コメダ珈琲 下通）→ 蔦屋 Starbucks 工作 → 17:00–19:00 會議（BIG ECHO；小茹逛サクラマチ）→ 聖誕市集 → 20:15 焼肉の本丸' },
     { key: 'D4', 日期: '2026/12/23', 地點: '阿蘇 自駕', 交通: '機場巴士・開車',
       備註: '8:35 巴士到機場取車 → 大觀峰 → 草千里（拍婚紗）→ Flower Goodies → Montbell 南阿蘇 → Calpe Diem 花店 → 還車 → Inaho 壽司' },
     { key: 'D5', 日期: '2026/12/24', 地點: '熊本 → 桃園', 交通: '機場巴士・飛機',
@@ -472,7 +472,7 @@ window.TRIP_CONFIG = {
       { 樓: '站北', 長: 'JR熊本駅 高架下北', 名: '便利商店・郵局・ATM', 區: [
         { 店: [
           ['ファミリーマート JR熊本駅前店', '全家', '便利商店 6:00–23:00'],
-          ['Qワークス熊本', 'Q-Works', '共享辦公・1 人個室', '12/22 開會用：個室每 30 分 ¥385'],
+          ['Qワークス熊本', 'Q-Works', '共享辦公・1 人個室', '開會備案：個室每 30 分 ¥385'],
           ['熊本駅内郵便局', '', '郵局（週末休）'],
           ['ATM・くまモン IC 卡儲值機', '', 'ATM 8:00–21:00'] ] } ] },
       { 樓: 'Bic', 長: 'Bic Camera', 名: '家電 3C（隔壁 JR熊本白川ビル）', 註: '10:00–20:00・全年無休', 區: [
@@ -519,6 +519,8 @@ window.TRIP_CONFIG = {
     "Inaho 寿司 熊本": [32.8004046, 130.7065742],
     "BIZcomfort熊本城前 熊本市中央区花畑町10-26": [32.8016637, 130.7063436],
     "Q-Works KUMAMOTO 熊本市西区春日3-15-55 JR熊本駅高架下北": [32.790514, 130.6891985],
+    "コメダ珈琲店 熊本下通店 熊本市中央区下通1-10-1": [32.8004846, 130.7084127],
+    "カラオケ ビッグエコー熊本下通り店 熊本市中央区下通1-4-15": [32.801669, 130.708472],
     "スターバックス 蔦屋書店 熊本三年坂": [32.8019348, 130.7097984],
     "熊本桜町バスターミナル": [32.8003709, 130.7037298]
   },
@@ -557,6 +559,8 @@ window.TRIP_CONFIG = {
     "Inaho 寿司 熊本": ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wg8KVMgvnF2-CJoCY2TnRn-GV80PVm5lK8EmvW5BTSj_-6IjhGCF0AcA56Kol70oqWBN7JaB3bOusrfCePTDxRkvyOFcemMBoUfKXZZbReBwBdYs1maWs4pn0g4VLRbw2vGpjOz", "Inaho（壽司店）"],
     "BIZcomfort熊本城前 熊本市中央区花畑町10-26": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WjNV0QgdcG_fxp7Eg0N3bYgZihejh119nYR--DoCrcYUI54B3h6WAwzurVNo4nzVQAiDaBpxFyCS2tXALfSW2glnciXKyQlST1jP-yvGpTTcju8q2M33EO7Ew2P8iE_qjJ0NkNgmD4X0iRl", "BIZcomfort 熊本城前（一人工作室，開會用）"],
     "Q-Works KUMAMOTO 熊本市西区春日3-15-55 JR熊本駅高架下北": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WilODIM4nmARK8hXE68vAzRhrBIYF0mvjz7o81WGpx0UD2Txd4FKDyzZrTlDKu_LVQ_5Im0ZFdiptNg573QjVMuRQUqyse6scoNZSiUfbjy0B5YEzdgfWMNhsrwHmI4sL5znZrXo5d0JkVi", "Q-Works KUMAMOTO（熊本站的個室工作空間，開會用）"],
+    "コメダ珈琲店 熊本下通店 熊本市中央区下通1-10-1": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WglnYE2NuSjgoaypdPybBs_dJIQ81xFQnw_vqwJCi0LFJrFJz18pfZhAVm3gBxiMWH6W6ucHiKMYgWIGmDaaHkhZmNjdE42LJatofpA3EMT4GoQ-pvoVIL7mwNBBFlQ-Xq-syzkPcvjNVLJ", "コメダ珈琲店 熊本下通店（沙發卡座咖啡廳，早上開會）"],
+    "カラオケ ビッグエコー熊本下通り店 熊本市中央区下通1-4-15": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WjSoCjEGj-z0aPTf-1sGjyJ37ae-ZkXvSnTAdCq2wocJ_Bx_4mC0yfKySMZNkVDxJcbVQsQXtKYUBJhFyhv3Ll7XP_ysMA_AiWxmjzNisM9UsJZDiysewtGRAkS1fd_XLtTDzaMhXdEEAup", "BIG ECHO 熊本下通り店（卡拉OK 的一人工作室，下午開會）"],
     "スターバックス 蔦屋書店 熊本三年坂": ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wi3uROF2hY6ktrm0uo4KQW14lf8KmF3OglxoR1FgFvVd_vpPdiSPa58y_991ME9Q8UHftICPvY3Q7Dqlt-h7mp65LwYDUwtgZ3PRNClvZ2YJJYuJf2zA3hRIvlq-CGeNM2WLTq8YpN4cgY", "星巴克 蔦屋書店 熊本三年坂店"]
   }
 
