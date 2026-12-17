@@ -1030,6 +1030,91 @@ html[data-fs] #fab{font-size:16px;padding:15px 21px 15px 17px}
 #cp .cp-nav .ic{width:15px;height:15px}
 #cp .cp-nav:disabled{opacity:.35}
 #cp .cp-tip{flex:1;text-align:center;font-size:11.5px;color:var(--ink3)}
+/* ── 熊本站 AMU PLAZA 樓層導覽 ── */
+.am-card{display:flex;gap:12px;align-items:center;width:100%;margin:2px 0 14px;padding:12px 14px;border-radius:var(--r);cursor:pointer;text-align:left;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;transition:.15s}
+.am-card:active{transform:scale(.985)}
+.am-card .si{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--paper);display:grid;place-items:center;
+  font:600 15px/1 var(--dis);letter-spacing:.02em;position:relative}
+.am-card .si .ic{font-size:22px}
+.am-card .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.am-card b{font-size:15px;color:var(--navy);font-weight:900}
+.am-card small{font-size:12px;color:var(--ink2);line-height:1.45}
+.am-card .go{flex:0 0 auto;font-size:18px;color:var(--navy);opacity:.7}
+.tl-foot .amb{display:inline-flex;gap:5px;align-items:center;border:1.5px solid var(--line2);background:var(--sky-l);color:var(--navy);
+  border-radius:999px;padding:3px 10px 3px 8px;font:700 12px/1.4 inherit;font-family:inherit;cursor:pointer}
+#dt .am-go{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--sky-l);border-radius:12px;
+  padding:11px 12px;font-family:inherit;color:var(--ink);cursor:pointer}
+#dt .am-go b{display:block;font-size:14px;color:var(--navy)} #dt .am-go small{display:block;font-size:11.5px;color:var(--ink2);margin-top:1px}
+#dt .am-go .t{flex:1;min-width:0} #dt .am-go>.ic{flex:0 0 auto;font-size:18px;color:var(--navy)}
+#amu{position:fixed;inset:0;z-index:208;background:var(--paper);display:none;flex-direction:column}
+#amu.on{display:flex}
+#amu .am-top{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 6px}
+#amu .am-x{width:38px;height:38px;border-radius:50%;border:0;background:var(--sky-l);color:var(--navy);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+#amu .am-tt{flex:1;min-width:0;line-height:1.3}
+#amu .am-tt b{display:block;font-size:15px;font-weight:900;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#amu .am-tt small{display:block;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#amu .am-src{flex:0 0 auto;display:inline-flex;gap:4px;align-items:center;font-size:11.5px;font-weight:700;text-decoration:none;color:var(--navy);
+  border:1px solid var(--line2);border-radius:999px;padding:4px 9px}
+#amu .am-q{display:flex;align-items:center;gap:8px;margin:2px 12px 8px;padding:0 6px 0 12px;border:1.5px solid var(--line2);border-radius:12px;background:#fff}
+#amu .am-q .ic{flex:0 0 auto;font-size:17px;color:var(--ink3)}
+#amu .am-q input{flex:1;min-width:0;border:0;outline:0;background:none;font:16px/1.3 inherit;font-family:inherit;color:var(--ink);padding:10px 0}
+#amu .am-q button{flex:0 0 auto;width:32px;height:32px;border:0;border-radius:50%;background:var(--sky-l);color:var(--navy);display:grid;place-items:center;cursor:pointer}
+#amu .am-q button[hidden]{display:none}
+#amu .am-chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 9px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+#amu .am-chips::-webkit-scrollbar{display:none}
+#amu .am-chips button{flex:0 0 auto;display:inline-flex;gap:5px;align-items:center;border:1.5px solid var(--line2);background:#fff;color:var(--navy);
+  border-radius:999px;padding:5px 11px;font:700 12.5px/1.3 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+#amu .am-chips button .ic{font-size:14px}
+#amu .am-chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+#amu .am-main{flex:1;min-height:0;display:flex}
+#amu .am-rail{flex:0 0 58px;overflow-y:auto;scrollbar-width:none;border-right:1px solid var(--line);background:var(--cream);padding:6px 0 20px;
+  display:flex;flex-direction:column;gap:2px}
+#amu .am-rail::-webkit-scrollbar{display:none}
+#amu .am-rail button{border:0;background:none;color:var(--ink2);font:600 15px/1.1 var(--dis);letter-spacing:.02em;padding:9px 0;cursor:pointer;position:relative}
+#amu .am-rail button.cn{font:900 12px/1.25 "Noto Sans TC",sans-serif;letter-spacing:0;padding:9px 2px}
+#amu .am-rail button.on{color:var(--coral-d);background:var(--paper)}
+#amu .am-rail button.on::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:var(--coral)}
+#amu .am-rail hr{border:0;border-top:1px dashed var(--line2);margin:5px 10px}
+#amu .am-body{flex:1;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;position:relative;padding:4px 14px calc(30px + env(safe-area-inset-bottom))}
+#amu .am-us{margin:8px 0 4px;padding:9px 12px;border-radius:12px;background:var(--coral-l);font-size:12.5px;line-height:1.6;color:var(--ink)}
+#amu .am-us b{color:var(--coral-d)}
+#amu .am-fl{padding-top:12px}
+#amu .am-fl>header{display:flex;gap:10px;align-items:center;padding:6px 0 8px;border-bottom:1.5px solid var(--navy);position:sticky;top:-4px;background:var(--paper);z-index:2}
+#amu .am-fl>header .no{flex:0 0 auto;min-width:44px;height:38px;padding:0 8px;border-radius:10px;background:var(--navy);color:#fff;
+  font:600 19px/38px var(--dis);text-align:center;letter-spacing:.02em}
+#amu .am-fl>header .no.cn{font:900 13px/38px "Noto Sans TC",sans-serif}
+#amu .am-fl>header div{min-width:0;line-height:1.35}
+#amu .am-fl>header b{display:block;font-size:14.5px;font-weight:900;color:var(--ink)}
+#amu .am-fl>header small{display:block;font-size:11.5px;color:var(--ink3)}
+#amu .am-fl .nt{margin:8px 0 0;font-size:12px;color:var(--coral-d);font-weight:700;display:flex;gap:5px;align-items:center}
+#amu .am-z h5{margin:12px 0 2px;font-size:11.5px;font-weight:900;letter-spacing:.06em;color:var(--sea)}
+#amu .am-s{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:baseline;padding:8px 2px;border-bottom:1px solid var(--line);transition:background .4s}
+#amu .am-s .nm{min-width:0}
+#amu .am-s .nm b{font-size:14px;font-weight:700;color:var(--ink);line-height:1.4}
+#amu .am-s .nm small{margin-left:6px;font-size:11.5px;color:var(--ink3)}
+#amu .am-s .ct{font-size:12px;color:var(--ink2);text-align:right;max-width:9.5em;line-height:1.4}
+#amu .am-s .tip{grid-column:1/-1;margin:3px 0 0;font-size:12px;color:var(--coral-d);font-weight:700;display:flex;gap:4px;align-items:flex-start;line-height:1.45}
+#amu .am-s .tip .ic{flex:0 0 auto;font-size:13px;margin-top:2px}
+#amu .am-s.star .nm b::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-left:6px;vertical-align:3px}
+#amu .am-s.hl{background:#FFF1C9}
+#amu .am-s .fb{display:none}
+#amu .am-res .am-s{grid-template-columns:auto 1fr auto;cursor:pointer}
+#amu .am-res .am-s .fb{display:inline-block;align-self:center;min-width:40px;padding:3px 6px;border-radius:8px;background:var(--sky-l);color:var(--navy);
+  font:600 12.5px/1.3 var(--dis);text-align:center;grid-row:span 2}
+#amu .am-res .am-s .fb.cn{font:900 11px/1.35 "Noto Sans TC",sans-serif}
+#amu .am-res .am-s:active{background:var(--sky-l)}
+#amu .am-res .am-s .tip{grid-column:2/-1}
+#amu .am-rh{margin:12px 0 4px;font-size:12px;color:var(--ink3);display:flex;justify-content:space-between;gap:8px}
+#amu .am-rh b{color:var(--ink);font-size:13px}
+#amu .am-empty{padding:34px 0;text-align:center;color:var(--ink3);font-size:13px}
+#amu .am-info{margin-top:22px;padding:12px 14px;border-radius:12px;background:var(--cream);font-size:12.5px;color:var(--ink2);line-height:1.6}
+#amu .am-info h5{margin:0 0 6px;font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--ink3)}
+#amu .am-info dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 12px}
+#amu .am-info dt{font-weight:700;color:var(--ink);white-space:nowrap} #amu .am-info dd{margin:0}
+#amu .am-info p{margin:0 0 6px;display:flex;gap:7px;align-items:flex-start}
+#amu .am-info p .ic{flex:0 0 auto;font-size:15px;color:var(--navy);margin-top:3px}
+#amu .am-info a{font-weight:700}
 /* 燈箱：可以左右滑、下面有動作按鈕 */
 #lb .lb-x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;width:40px;height:40px;border-radius:50%;border:0;
   background:rgba(255,253,248,.16);color:#fff;font-size:18px;display:grid;place-items:center;cursor:pointer}
@@ -1205,6 +1290,7 @@ html[data-fs] #dayfab button small{font-size:10px}
 <symbol id="i-island" viewBox="0 0 24 24"><path d="M2.5 19.5c2.6-1.7 5.8-2.4 9.5-2.4s6.9.7 9.5 2.4M11 17.2c.1-3.2.8-5.8 2.3-7.9M13.3 9.3c-1.6-1.6-4.1-2-6.3-1.1M13.3 9.3c0-2-1.2-4-3.3-4.8M13.3 9.3c1.3-1.5 3.4-2.1 5.4-1.4M13.3 9.3c1.8.4 3.2 1.8 3.8 3.7"/></symbol>
 <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2L20 20"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4M4.5 19.5l1-4.5L16 4.5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L9 18.5z"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1.5 1.5 0 0 0 1.5 1.3h6.2a1.5 1.5 0 0 0 1.5-1.3L17.5 7M10 11v6M14 11v6"/></symbol>
@@ -1419,6 +1505,11 @@ html[data-fs] #dayfab button small{font-size:10px}
       <div class="sh"><div><span class="k">01</span><h3>免稅優惠券</h3></div><div class="rl"></div><small id="cp-stat"></small></div>
       <div class="cp-row" id="cp-row"></div>
     </div>
+    <div id="am-wrap" class="hide">
+      <div class="sh"><div><span class="k" id="am-k">01</span><h3>熊本站 AMU PLAZA</h3></div><div class="rl"></div><small>每層有什麼</small></div>
+      <button type="button" class="am-card" id="am-open"><span class="si"><svg class="ic"><use href="#i-layers"/></svg></span>
+        <span class="tx"><b>アミュプラザくまもと 樓層導覽</b><small id="am-sub"></small></span><svg class="ic go"><use href="#i-arrow"/></svg></button>
+    </div>
     <div class="sh"><div><span class="k" id="s-k">01</span><h3>購物清單</h3></div><div class="rl"></div><small id="s-stat"></small></div>
     <div class="focus hide" id="sh-focus"></div>
     <div class="filters">
@@ -1537,6 +1628,17 @@ html[data-fs] #dayfab button small{font-size:10px}
     <div class="mp-acts" id="mp-acts"></div>
     <div class="mp-list" id="mp-list"></div>
   </div>
+</div>
+<div id="amu" aria-hidden="true">
+  <div class="am-top">
+    <button class="am-x" aria-label="關閉"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="am-tt"><b></b><small></small></div>
+    <a class="am-src" target="_blank" rel="noopener">官網<svg class="ic"><use href="#i-ext"/></svg></a>
+  </div>
+  <label class="am-q"><svg class="ic"><use href="#i-search"/></svg><input id="am-q" type="search" placeholder="找店或想買的：藥妝、拉麵、UNIQLO…" enterkeyhint="search" autocomplete="off">
+    <button type="button" class="am-qx" aria-label="清除" hidden><svg class="ic"><use href="#i-x"/></svg></button></label>
+  <div class="am-chips" id="am-chips"></div>
+  <div class="am-main"><nav class="am-rail" id="am-rail"></nav><div class="am-body" id="am-body"></div></div>
 </div>
 <div id="cp" aria-hidden="true">
   <div class="cp-top">
@@ -1993,7 +2095,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127
   navigator.serviceWorker.addEventListener('message',e=>{
     if(!e.data||e.data.type!=='updated'||$('#upd')) return;      // 網站有新版本
     // 沒在填表、看大圖、傳收據、排行程 → 直接換成新版；正在忙就顯示按鈕，讓人自己按
-    const busy=$('#fm.on')||$('#lb.on')||$('#cp.on')||$('#mp.on')||(typeof RCB!=='undefined'&&RCB.busy)||SORTING||DRAG;
+    const busy=$('#fm.on')||$('#lb.on')||$('#cp.on')||$('#mp.on')||$('#amu.on')||(typeof RCB!=='undefined'&&RCB.busy)||SORTING||DRAG;
     let st={t:0,n:0}; try{ st=JSON.parse(sessionStorage.getItem('upd')||'{"t":0,"n":0}'); }catch(_){}
     if(Date.now()-st.t>60000) st={t:Date.now(),n:0};
     if(!busy&&st.n<2){                                          // 一分鐘內最多自動換兩次（網頁、設定檔可能分兩次更新）
@@ -2157,6 +2259,7 @@ function renderTL(){
     if(ml) f.push(`<a href="${esc(ml)}" target="_blank" rel="noopener">${ic('pin')}${esc(r['地點']||'地圖')}</a>`);
     if(r['備註']) f.push(`<span>${ic('note')}${esc(r['備註'])}</span>`);
     const buys=shopFor(r,curDay), left=buys.filter(x=>!bool(x['已購買'])).length;
+    if(AMU&&isAmuRow(r)) f.unshift(`<button class="amb" data-act="amu" aria-label="看 AMU 樓層導覽">${ic('layers')}${amTarget(r)?'Bic・AMU 樓層':'樓層導覽'}</button>`);
     if(buys.length) f.unshift(`<button class="buy${left?'':' ok'}" data-act="shop" aria-label="到購物清單看這一站要買的">${ic(left?'bag':'check')}${left?`要買 ${left} 樣`:`已買齊 ${buys.length} 樣`}<b>›</b></button>`);
     const nImg=rowImages(r).length, nLink=rowLinks(r).filter(x=>!x.map).length, nNote=Object.keys(r._note||{}).length;
     if(nImg) f.push(`<span class="att">${ic('image')}${nImg} 張圖</span>`);
@@ -2202,6 +2305,7 @@ $('#tl-box').addEventListener('click',e=>{
     if(act.dataset.act==='album') return ciAlbum(curDay);
     if(act.dataset.act==='next') return goDay(curDay+1);
     if(act.dataset.act==='map') return openMap(curDay);
+    if(act.dataset.act==='amu'&&!SORTING){ const r=dtRows(curDay).find(x=>x._row===+act.closest('.tl-item').dataset.row); return openAmu(amTarget(r)); }
   }
   if(SORTING||e.target.closest('a')||DRAG) return;
   const it=e.target.closest('.tl-card'); if(!it) return;
@@ -2281,6 +2385,7 @@ function openDt(row,day){
   else if(type==='購物') h+=sec('bag','要在這裡買的',`<p class="muted">購物清單裡還沒有這一站要買的東西</p>
       <div class="buy-acts"><button class="pri" data-dt="addbuy">${ic('plus')}加要在這裡買的東西</button>
         ${CAN_PH()?`<button data-dt="receipt">${ic('receipt')}買完了，拍收據</button>`:''}</div>`);
+  if(AMU&&isAmuRow(r)) h+=sec('layers','熊本站 AMU PLAZA',`<button class="am-go" data-dt="amu">${ic('layers')}<span class="t"><b>樓層導覽：每層有什麼店</b><small>藥妝、伴手禮、拉麵、美食街在哪層，一查就知道</small></span>${ic('arrow')}</button>`);
   if(r['說明']) h+=sec('note','說明',`<div class="txt">${richHTML(r,'說明')}</div>`);
   if(imgs.length) h+=sec('image',`圖片（${imgs.length}）`,`<div class="gal">${imgs.map((u,k)=>
     `<img src="${esc(driveImg(u,600))}" data-full="${esc(driveImg(u,1600))}" data-cap="${esc((sp.rest||r['行程']||'')+(imgs.length>1?` ${k+1}/${imgs.length}`:''))}" alt="" loading="lazy" onerror="this.remove()">`).join('')}</div>`);
@@ -2321,6 +2426,7 @@ $('#dt').addEventListener('click',e=>{
   if(b.dataset.dt==='prev') return dtStep(-1);
   if(b.dataset.dt==='next') return dtStep(1);
   if(b.dataset.dt==='edit'){ const row=DT.row, day=DT.day; closeDt(); openForm('day',row,day); }
+  if(b.dataset.dt==='amu') return openAmu(amTarget(dtRows(DT.day).find(x=>x._row===DT.row)));
   if(b.dataset.dt==='shopall') return gotoShop(DT.day,DT.row);
   if(b.dataset.dt==='addbuy') return addBuyFor(DT.day,DT.row);
 });
@@ -2774,7 +2880,7 @@ const CPIMG=COUPONS.filter(c=>c.圖);                         // 有圖的才放
 let CP_I=0;
 function renderCoupons(){
   const w=$('#cp-wrap'); if(!w) return;
-  w.classList.toggle('hide',!COUPONS.length); $('#s-k').textContent=COUPONS.length?'02':'01';
+  w.classList.toggle('hide',!COUPONS.length);                       // 小標號在下面 shopNums() 一起排
   if(!COUPONS.length) return;
   const usable=COUPONS.filter(c=>!c.far&&!c.gone).length;
   $('#cp-stat').textContent=`${COUPONS.length} 張・點開給店員掃`+(usable<COUPONS.length?`（熊本可用 ${usable}）`:'');
@@ -2808,6 +2914,127 @@ $$('#cp .cp-nav').forEach(b=>b.onclick=()=>{ CP_I=Math.max(0,Math.min(CPIMG.leng
 window.addEventListener('keydown',e=>{ if(!$('#cp').classList.contains('on')) return;
   if(e.key==='Escape') closeCp(); else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ CP_I=Math.max(0,Math.min(CPIMG.length-1,CP_I+(e.key==='ArrowRight'?1:-1))); cpShow(); } });
 renderCoupons();
+
+/* ── 熊本站 アミュプラザくまもと 樓層導覽（資料在 config.js 的「アミュ」）── */
+const AMU=CONF.アミュ&&Array.isArray(CONF.アミュ.樓層)&&CONF.アミュ.樓層.length?CONF.アミュ:null;
+const AM={built:false,spy:0};
+function shopNums(){                                                    // 購物頁的小標號：優惠券 → AMU → 購物清單
+  let n=0; const pad=x=>String(x).padStart(2,'0');
+  if(COUPONS.length) n++;
+  if(AMU){ n++; $('#am-k').textContent=pad(n); }
+  $('#s-k').textContent=pad(n+1);
+}
+const AM_CN=s=>!/^[0-9]+F$/.test(s);                                    // 「市場」「橫丁」這種中文樓層名，字體換掉
+const AM_SIMP={药:'藥',妆:'妝',面:'麵',礼:'禮',杂:'雜',货:'貨',装:'裝',电:'電',机:'機',饭:'飯',寿:'壽',烧:'燒',书:'書',镜:'鏡',鸡:'雞',
+  鱼:'魚',汤:'湯',点:'點',饮:'飲',乐:'樂',糖:'糖',儿:'兒',体:'體',剂:'劑',发:'髮',酱:'醬',猪:'豬',鲜:'鮮',队:'隊',丽:'麗',场:'場',馆:'館',关:'關',门:'門',车:'車',专:'專'};
+const amNorm=s=>String(s||'').toLowerCase().replace(/[\uFF01-\uFF5E]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/./g,c=>AM_SIMP[c]||c).replace(/\s+/g,'');
+function amAll(){                                                       // 全部店攤平：{f:樓層, z:區, n,a,c,t}
+  if(AM.flat) return AM.flat;
+  AM.flat=[]; AMU.樓層.forEach((f,fi)=>(f.區||[]).forEach(z=>(z.店||[]).forEach(x=>{
+    const [n,a,c,t]=x; AM.flat.push({fi,f:f.樓,z:z.名||'',n,a:a||'',c:c||'',t:t||'',k:amNorm([n,a,c,t,z.名,f.長].join(' '))}); })));
+  return AM.flat;
+}
+function amRow(x,res){
+  return `<div class="am-s${x.t?' star':''}" data-fi="${x.fi}" data-n="${esc(x.n)}">${res?`<span class="fb${AM_CN(x.f)?' cn':''}">${esc(x.f)}</span>`:''}
+    <div class="nm"><b>${esc(x.n)}</b>${x.a?`<small>${esc(x.a)}</small>`:''}</div><span class="ct">${esc(x.c)}</span>
+    ${x.t?`<p class="tip">${ic('star')}${esc(x.t)}</p>`:''}</div>`;
+}
+function isAmuRow(r){ return /アミュ|AMU|ビックカメラ|Bic\s*Camera|春日３丁目１５|よかモン/i.test(String((r&&r['行程'])||'')+' '+String((r&&r['地點'])||'')); }
+function amTarget(r){ return /ビックカメラ|Bic\s*Camera/i.test(String((r&&r['行程'])||'')+' '+String((r&&r['地點'])||''))?'Bic':''; }
+function amVisits(){                                                    // 行程裡哪幾站在 AMU（給導覽最上面提醒）
+  return (DB.all&&DB.all.行程||[]).flatMap((d,i)=>(d.rows||[]).filter(r=>r['行程']&&isAmuRow(r))
+    .map(r=>`<b>D${i+1}</b> ${esc(r['抵達時間']||'')} ${esc(splitTag(r['行程']).rest||r['行程'])}`));
+}
+function amBuild(){
+  if(!AMU) return; const A=AMU;
+  $('#amu .am-tt b').textContent=(A.名稱||'アミュプラザくまもと')+' 樓層導覽';
+  $('#amu .am-tt small').textContent=A.副||'';
+  const src=$('#amu .am-src'); if(A.來源) src.href=A.來源; else src.remove();
+  $('#am-chips').innerHTML=(A.重點||[]).map((h,i)=>`<button type="button" data-h="${i}">${ic(h.圖||'star')}${esc(h.名)}</button>`).join('');
+  $('#am-rail').innerHTML=A.樓層.map((f,i)=>(i&&AM_CN(f.樓)&&!AM_CN(A.樓層[i-1].樓)?'<hr>':'')+
+    `<button type="button" data-fi="${i}" class="${AM_CN(f.樓)?'cn':''}" aria-label="${esc(f.長||f.樓)}">${esc(f.樓)}</button>`).join('');
+  amFloors();
+  AM.built=true;
+}
+function amFloors(){
+  const A=AMU, v=amVisits();
+  $('#am-body').innerHTML=(v.length?`<div class="am-us">${ic('flag')} 我們會來：${v.join('　')}</div>`:'')+
+    A.樓層.map((f,fi)=>`<section class="am-fl" data-fi="${fi}"><header><span class="no${AM_CN(f.樓)?' cn':''}">${esc(f.樓)}</span>
+      <div><b>${esc(f.長?f.長+'・':'')}${esc(f.名||'')}</b>${f.註?`<small>${esc(f.註)}</small>`:''}</div></header>
+      ${(f.區||[]).map(z=>`<div class="am-z">${z.名?`<h5>${esc(z.名)}</h5>`:''}${(z.店||[]).map(([n,a,c,t])=>amRow({fi,f:f.樓,n,a:a||'',c:c||'',t:t||''})).join('')}</div>`).join('')}
+    </section>`).join('')+
+    `<div class="am-info"><h5>營業時間</h5><dl>${(A.時間||[]).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+      ${(A.服務||[]).length?`<h5>服務</h5>${A.服務.map(([i,t])=>`<p>${ic(i)}<span>${esc(t)}</span></p>`).join('')}`:''}
+      ${A.來源?`<p>${ic('ext')}<span>資料來源：<a href="${esc(A.來源)}" target="_blank" rel="noopener">JRくまもとシティ 官網樓層導覽</a>（2026/12），店家可能會換，以現場為準</span></p>`:''}</div>`;
+  AM.mode='floors'; amSpy();
+}
+function amResults(title,list){
+  AM.mode='res';
+  $('#am-body').innerHTML=`<div class="am-res"><div class="am-rh"><b>${esc(title)}</b><span>${list.length} 間・點一下看在哪層</span></div>
+    ${list.length?list.map(x=>amRow(x,true)).join(''):`<div class="am-empty">${ic('search','big')}<br>找不到「${esc(title)}」<br>換個字試試，例如「藥妝」「拉麵」「咖啡」</div>`}</div>`;
+  $('#am-body').scrollTop=0; $$('#am-rail button').forEach(b=>b.classList.remove('on'));
+}
+function amSearch(){
+  const raw=$('#am-q').value.trim(), q=amNorm(raw);
+  $('#amu .am-qx').hidden=!raw; $$('#am-chips button').forEach(b=>b.classList.remove('on'));
+  if(!q){ if(AM.mode!=='floors') amFloors(); return; }
+  const words=q.split(/[・,，、]/).filter(Boolean);
+  amResults(raw,amAll().filter(x=>words.some(w=>x.k.includes(w))));
+}
+function amGo(fi,name){                                                 // 捲到某一層（有店名就閃一下那間）
+  if(AM.mode!=='floors'){ $('#am-q').value=''; $('#amu .am-qx').hidden=true; $$('#am-chips button').forEach(b=>b.classList.remove('on')); amFloors(); }
+  const body=$('#am-body'), sec=body.querySelector(`.am-fl[data-fi="${fi}"]`); if(!sec) return;
+  const row=name?[...sec.querySelectorAll('.am-s')].find(e=>e.dataset.n===name):null;
+  const y=row?row.offsetTop-110:sec.offsetTop;
+  AM.lock=Date.now()+1100; AM.spy=+fi;
+  const far=Math.abs(body.scrollTop-y)>body.clientHeight*1.5;            // 跳很遠就直接到，不要滑半天
+  body.scrollTo({top:Math.max(0,y),behavior:REDUCED||far?'auto':'smooth'});
+  amRailOn(fi);
+  if(row){ row.classList.add('hl'); setTimeout(()=>row.classList.remove('hl'),1800); }
+}
+function amRailOn(fi){
+  $$('#am-rail button').forEach(b=>b.classList.toggle('on',+b.dataset.fi===+fi));
+  const b=$(`#am-rail button[data-fi="${fi}"]`); if(b) b.scrollIntoView({block:'nearest'});
+}
+function amSpy(){
+  if(AM.mode!=='floors'||Date.now()<(AM.lock||0)) return;
+  const body=$('#am-body'), y=body.scrollTop+60; let cur=0;
+  body.querySelectorAll('.am-fl').forEach(s=>{ if(s.offsetTop<=y) cur=+s.dataset.fi; });
+  if(body.scrollTop+body.clientHeight>=body.scrollHeight-4)               // 捲到底：最後幾層捲不到最上面，就亮看得到的最後一層
+    body.querySelectorAll('.am-fl').forEach(s=>{ if(s.offsetTop<body.scrollTop+body.clientHeight-140) cur=+s.dataset.fi; });
+  if(cur!==AM.spy||!$('#am-rail button.on')){ AM.spy=cur; $$('#am-rail button').forEach(b=>b.classList.toggle('on',+b.dataset.fi===cur));
+    const b=$(`#am-rail button[data-fi="${cur}"]`); if(b) b.scrollIntoView({block:'nearest'}); }
+}
+function openAmu(target){
+  if(!AMU) return;
+  if(!AM.built) amBuild(); else if(AM.mode==='floors') amFloors();
+  const el=$('#amu'); el.classList.add('on'); el.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+  const fi=target?AMU.樓層.findIndex(f=>f.樓===target):-1;
+  requestAnimationFrame(()=>{ if(fi>=0) amGo(fi); else if(AM.mode==='floors'){ $('#am-body').scrollTop=0; amSpy(); } });
+}
+function closeAmu(){ const el=$('#amu'); el.classList.remove('on'); el.setAttribute('aria-hidden','true');
+  if(!$('#dt').classList.contains('on')) document.body.style.overflow=''; }
+if(AMU){
+  $('#am-wrap').classList.remove('hide');
+  const n=amAll().length, fl=AMU.樓層.filter(f=>/^[0-9]+F$/.test(f.樓)).length;
+  $('#am-sub').textContent=`${fl} 層＋よかモン市場，${n} 間店・藥妝 4F、美食街 6F、伴手禮在よかモン市場`;
+  $('#am-open').onclick=()=>openAmu();
+  $('#amu .am-x').onclick=closeAmu;
+  $('#am-q').oninput=amSearch;
+  $('#am-q').onkeydown=e=>{ if(e.key==='Enter') e.target.blur(); };
+  $('#amu .am-qx').onclick=e=>{ e.preventDefault(); $('#am-q').value=''; amSearch(); };
+  $('#am-chips').onclick=e=>{ const b=e.target.closest('[data-h]'); if(!b) return;
+    const h=AMU.重點[+b.dataset.h]; $('#am-q').value=''; $('#amu .am-qx').hidden=true;
+    if(b.classList.contains('on')){ b.classList.remove('on'); return amFloors(); }
+    if(h.樓){ const fi=AMU.樓層.findIndex(f=>f.樓===h.樓); amGo(fi); return; }
+    const all=amAll(), list=(h.店||[]).flatMap(n=>all.filter(x=>x.n===n));
+    amResults(h.名,list); b.classList.add('on'); };
+  $('#am-rail').onclick=e=>{ const b=e.target.closest('[data-fi]'); if(b) amGo(+b.dataset.fi); };
+  $('#am-body').addEventListener('scroll',()=>{ cancelAnimationFrame(AM.raf); AM.raf=requestAnimationFrame(amSpy); },{passive:true});
+  $('#am-body').addEventListener('click',e=>{ if(AM.mode!=='res') return; const r=e.target.closest('.am-s'); if(r) amGo(+r.dataset.fi,r.dataset.n); });
+  window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#amu').classList.contains('on')) closeAmu(); });
+}
+shopNums();
 
 function loadShop(){
   DB.shop=(DB.all.購物||[]).filter(r=>r['商品']||r['店家']);
